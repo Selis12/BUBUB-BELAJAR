@@ -1,0 +1,3506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaboLearn: Pabrik Energi Tubuh — Prodi Gizi UTU</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & PALET WARNA SAINS-GIZI MODERN
+    ===================================================================== */
+    :root {
+      --bg-page: #FAF8F3;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2EFE7;
+      --bg-mint: #E8F5EF;
+      --text-main: #182620;
+      --text-muted: #52635B;
+      --border-color: #E2DFD5;
+
+      /* Warna Merek */
+      --green-dark: #0F4D3A;
+      --green-mid: #1C7257;
+      --green-mint: #2E8B6E;
+      --orange-warm: #F5A442;
+      --gold-yellow: #F7C948;
+
+      /* Warna Aksen Bab */
+      --ch1-main: #2563EB;
+      --ch1-soft: #EFF6FF;
+      --ch1-border: #BFDBFE;
+
+      --ch2-main: #EA580C;
+      --ch2-soft: #FFF7ED;
+      --ch2-border: #FED7AA;
+
+      --ch3-main: #16A34A;
+      --ch3-soft: #F0FDF4;
+      --ch3-border: #BBF7D0;
+
+      --shadow-sm: 0 2px 8px rgba(15, 77, 58, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 77, 58, 0.08);
+      --shadow-lg: 0 14px 34px rgba(15, 77, 58, 0.12);
+      --radius-card: 18px;
+      --radius-btn: 12px;
+      --sidebar-w: 256px;
+      --bottombar-h: 68px;
+    }
+
+    /* Mode Gelap Kontras Tinggi */
+    [data-theme="dark"] {
+      --bg-page: #0E1714;
+      --bg-card: #16231F;
+      --bg-subtle: #1E2F2A;
+      --bg-mint: #153329;
+      --text-main: #F1F7F4;
+      --text-muted: #A4B8AF;
+      --border-color: #273B34;
+
+      --green-dark: #10B981;
+      --green-mid: #34D399;
+      --green-mint: #10B981;
+
+      --ch1-main: #60A5FA;
+      --ch1-soft: #17253D;
+      --ch1-border: #1E3A8A;
+
+      --ch2-main: #FB923C;
+      --ch2-soft: #362013;
+      --ch2-border: #7C2D12;
+
+      --ch3-main: #4ADE80;
+      --ch3-soft: #143322;
+      --ch3-border: #14532D;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* =====================================================================
+       LAYOUT SHELL (SIDEBAR LAPTOP + BOTTOM TAB HP)
+    ===================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Desktop */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-color);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0F4D3A, #2E8B6E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 77, 58, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    [data-theme="dark"] .brand-title {
+      color: #34D399;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-mint);
+      color: #0F4D3A;
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 #0F4D3A;
+    }
+
+    [data-theme="dark"] .nav-btn.active {
+      color: #34D399;
+      box-shadow: inset 3px 0 0 #34D399;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 20px 28px 48px;
+      max-width: 100%;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Mobile Top Bar */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottombar-h);
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      z-index: 45;
+      padding: 4px 4px env(safe-area-inset-bottom, 6px);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 100%;
+      align-items: center;
+    }
+
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 48px;
+      transition: all 0.18s ease;
+    }
+
+    .bnav-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .bnav-btn.active {
+      color: #0F4D3A;
+      background: var(--bg-mint);
+      font-weight: 700;
+    }
+
+    [data-theme="dark"] .bnav-btn.active {
+      color: #34D399;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        display: none;
+      }
+      .mobile-topbar {
+        display: flex;
+      }
+      .bottom-nav {
+        display: block;
+      }
+      .main-area {
+        margin-left: 0;
+        padding: 16px 14px calc(var(--bottombar-h) + 26px);
+      }
+    }
+
+    /* =====================================================================
+       HERO BANNER & ANIMASI MASKOT SVG
+    ===================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #0F4D3A 0%, #176950 58%, #238666 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 201, 72, 0.22) 0%, transparent 70%);
+      top: -80px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #F7C948;
+      margin-bottom: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mascot-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 170px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-3deg); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(247, 201, 72, 0.55)); }
+      50% { filter: drop-shadow(0 0 18px rgba(247, 201, 72, 0.95)); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .anim-float { animation: floatSlow 4.2s ease-in-out infinite; }
+    .anim-float-rev { animation: floatReverse 3.8s ease-in-out infinite; }
+    .anim-glow { animation: glowPulse 2.8s ease-in-out infinite; }
+    .mascot-eye { transform-origin: center; animation: eyeBlink 4.5s infinite; }
+
+    @media (max-width: 768px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
+        text-align: left;
+      }
+      .mascot-stage {
+        min-height: 145px;
+      }
+    }
+
+    /* =====================================================================
+       KOMPONEN UMUM: KARTU, TOMBOL, BADGE, PROGRESS
+    ===================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-btn);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #0F4D3A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 77, 58, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: #16664D;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background: #10B981;
+      color: #06241B;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F5A442, #F7C948);
+      color: #1A241E;
+      box-shadow: 0 4px 14px rgba(245, 164, 66, 0.35);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-hero-glass {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+    }
+
+    .btn-hero-glass:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      min-height: 36px;
+      border-radius: 10px;
+    }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border-color: #FECACA;
+    }
+
+    [data-theme="dark"] .btn-danger {
+      background: #451A1A;
+      color: #FCA5A5;
+      border-color: #7F1D1D;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-ch1 { background: var(--ch1-soft); color: var(--ch1-main); border: 1px solid var(--ch1-border); }
+    .badge-ch2 { background: var(--ch2-soft); color: var(--ch2-main); border: 1px solid var(--ch2-border); }
+    .badge-ch3 { background: var(--ch3-soft); color: var(--ch3-main); border: 1px solid var(--ch3-border); }
+    .badge-mint { background: var(--bg-mint); color: #0F4D3A; }
+    [data-theme="dark"] .badge-mint { color: #34D399; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Section View Switching */
+    .view-section {
+      display: none;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       SEARCH BAR & HIGHLIGHT ISTILAH
+    ===================================================================== */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--green-mint);
+      box-shadow: 0 0 0 3px rgba(46, 139, 110, 0.16);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .kw {
+      background: rgba(247, 201, 72, 0.32);
+      color: inherit;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 6px;
+      border-bottom: 1.5px solid #F5A442;
+    }
+
+    [data-theme="dark"] .kw {
+      background: rgba(245, 164, 66, 0.22);
+      color: #FDE68A;
+    }
+
+    /* =====================================================================
+       HALAMAN MATERI: TAB BAB, DIAGRAM ALUR INTERAKTIF, ACCORDION
+    ===================================================================== */
+    .chapter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .chapter-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ch-tab {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .ch-tab[data-ch="1"].active {
+      border-color: var(--ch1-main);
+      background: var(--ch1-soft);
+      color: var(--ch1-main);
+    }
+    .ch-tab[data-ch="2"].active {
+      border-color: var(--ch2-main);
+      background: var(--ch2-soft);
+      color: var(--ch2-main);
+    }
+    .ch-tab[data-ch="3"].active {
+      border-color: var(--ch3-main);
+      background: var(--ch3-soft);
+      color: var(--ch3-main);
+    }
+
+    /* Diagram Alur Interaktif SVG/CSS */
+    .diagram-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .flow-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .flow-node {
+      flex: 1 1 155px;
+      min-width: 140px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .flow-node:hover {
+      transform: translateY(-2px);
+    }
+
+    .flow-node.selected-ch1 {
+      border-color: var(--ch1-main);
+      background: var(--ch1-soft);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    }
+    .flow-node.selected-ch2 {
+      border-color: var(--ch2-main);
+      background: var(--ch2-soft);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.18);
+    }
+    .flow-node.selected-ch3 {
+      border-color: var(--ch3-main);
+      background: var(--ch3-soft);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.18);
+    }
+
+    .flow-step-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.75;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .flow-step-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .flow-arrow {
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .flow-arrow {
+        display: none;
+      }
+      .flow-node {
+        flex: 1 1 46%;
+      }
+    }
+
+    .flow-detail-panel {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-mint);
+      border-left: 4px solid #0F4D3A;
+      font-size: 0.92rem;
+    }
+
+    [data-theme="dark"] .flow-detail-panel {
+      border-left-color: #34D399;
+    }
+
+    /* Accordion Sub-Materi */
+    .topic-item {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--bg-card);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .topic-head {
+      width: 100%;
+      padding: 15px 18px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .topic-head:hover {
+      background: var(--bg-subtle);
+    }
+
+    .topic-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .topic-item.open .topic-body {
+      display: block;
+    }
+
+    .topic-item.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .fact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .fact-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .bookmark-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .bookmark-btn.saved {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #D97706;
+    }
+
+    /* =====================================================================
+       FLASHCARD 3D FLIP
+    ===================================================================== */
+    .flashcard-scene {
+      perspective: 1100px;
+      width: 100%;
+      max-width: 640px;
+      height: 300px;
+      margin: 18px auto;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-scene.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--border-color);
+    }
+
+    .flashcard-front {
+      background: var(--bg-card);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(145deg, #0F4D3A, #1B6B52);
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+      border-color: #0F4D3A;
+    }
+
+    /* =====================================================================
+       KUIS PILIHAN GANDA & KONFETI
+    ===================================================================== */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--green-mint);
+      background: var(--bg-subtle);
+    }
+
+    .quiz-option.correct {
+      border-color: #16A34A;
+      background: #DCFCE7;
+      color: #14532D;
+      font-weight: 700;
+    }
+
+    .quiz-option.wrong {
+      border-color: #DC2626;
+      background: #FEE2E2;
+      color: #7F1D1D;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] .quiz-option.correct {
+      background: #14532D;
+      color: #DCFCE7;
+    }
+
+    [data-theme="dark"] .quiz-option.wrong {
+      background: #7F1D1D;
+      color: #FEE2E2;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* =====================================================================
+       LATIHAN URAIAN & SIMULASI TIMER
+    ===================================================================== */
+    .essay-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      resize: vertical;
+      margin: 10px 0;
+    }
+
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--green-mint);
+      background: var(--bg-card);
+    }
+
+    .answer-key-box {
+      margin-top: 12px;
+      padding: 15px;
+      border-radius: 14px;
+      background: var(--bg-mint);
+      border: 1px solid #86EFAC;
+      font-size: 0.92rem;
+    }
+
+    [data-theme="dark"] .answer-key-box {
+      border-color: #166534;
+    }
+
+    /* =====================================================================
+       LATIHAN URUTKAN (DRAG & TAP)
+    ===================================================================== */
+    .sort-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      margin-bottom: 9px;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sort-item.dragging {
+      opacity: 0.55;
+      border-color: var(--orange-warm);
+    }
+
+    .sort-item.is-right {
+      border-color: #16A34A;
+      background: #DCFCE7;
+      color: #14532D;
+    }
+
+    .sort-item.is-wrong {
+      border-color: #DC2626;
+      background: #FEE2E2;
+      color: #7F1D1D;
+    }
+
+    [data-theme="dark"] .sort-item.is-right { background: #14532D; color: #DCFCE7; }
+    [data-theme="dark"] .sort-item.is-wrong { background: #7F1D1D; color: #FEE2E2; }
+
+    /* =====================================================================
+       TABEL CEPAT (CONTEKAN 1 HALAMAN)
+    ===================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      margin-top: 10px;
+    }
+
+    table.cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+
+    table.cheat-table th {
+      background: #0F4D3A;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+
+    table.cheat-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    table.cheat-table tr:nth-child(even) td {
+      background: var(--bg-subtle);
+    }
+
+    /* =====================================================================
+       MODAL & TOAST NOTIFICATION
+    ===================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 16, 0.62);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      right: 20px;
+      background: #0F4D3A;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- MOBILE TOP HEADER -->
+  <header class="mobile-topbar">
+    <div style="display:flex; align-items:center; gap:9px;">
+      <div class="brand-icon" style="width:36px; height:36px; border-radius:11px;">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+          <ellipse cx="18" cy="18" rx="14" ry="9" fill="#F7C948" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M9 18 Q12 13 15 18 T21 18 T27 18" stroke="#0F4D3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" style="font-size:0.95rem;">MetaboLearn</div>
+        <div class="brand-sub" style="font-size:0.68rem;">Prodi Gizi • Univ. Teuku Umar</div>
+      </div>
+    </div>
+    <button class="btn btn-outline btn-sm" id="mobileThemeBtn" aria-label="Ganti Tema">🌓 Tema</button>
+  </header>
+
+  <div class="app-shell">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+            <ellipse cx="18" cy="18" rx="14" ry="9" fill="#F7C948" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M9 18 Q12 13 15 18 T21 18 T27 18" stroke="#0F4D3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">MetaboLearn</div>
+          <div class="brand-sub">Gizi • Univ. Teuku Umar</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktopNav">
+        <button class="nav-btn active" data-target="beranda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          Beranda
+        </button>
+        <button class="nav-btn" data-target="materi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Materi (3 Bab)
+        </button>
+        <button class="nav-btn" data-target="flashcard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+          Flashcard
+        </button>
+        <button class="nav-btn" data-target="kuis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+          Kuis (45 Soal)
+        </button>
+        <button class="nav-btn" data-target="uraian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Latihan Uraian
+        </button>
+        <button class="nav-btn" data-target="urutkan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Latihan Urutkan
+        </button>
+        <button class="nav-btn" data-target="tabel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
+          Tabel Cepat
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline btn-sm" id="desktopThemeBtn" style="width:100%;">🌓 Ganti Mode Terang/Gelap</button>
+        <button class="btn btn-danger btn-sm" id="resetProgressBtn" style="width:100%;">↺ Reset Progres Belajar</button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-area">
+      <div class="container">
+
+        <!-- ===============================================================
+             HERO HEADER (SELALU TAMPIL DI BERANDA, RINGKAS DI HALAMAN LAIN)
+        =============================================================== -->
+        <section class="hero-card" id="heroBanner">
+          <div>
+            <div class="hero-badge">⚡ Mata Kuliah Metabolisme Energi & Zat Gizi Makro • Prodi Gizi UTU</div>
+            <h1 class="hero-title">MetaboLearn: Pabrik Energi Tubuh</h1>
+            <p class="hero-desc">
+              Pahami alur biokimia protein, lemak, dan karbohidrat menjadi ATP secara visual, interaktif, dan terstruktur untuk mahasiswa Gizi Universitas Teuku Umar.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-gold" id="btnContinueLearn">▶ Lanjut Belajar</button>
+              <button class="btn btn-hero-glass" id="btnQuick10Min">⏱ Mode Kilat 10 Menit</button>
+            </div>
+          </div>
+
+          <!-- MASKOT SVG BUATAN SENDIRI: Mitokondria Tersenyum Bercahaya + Tetesan Lemak + Molekul Glukosa -->
+          <div class="mascot-stage" aria-hidden="true">
+            <svg width="290" height="175" viewBox="0 0 290 175" fill="none">
+              <!-- Molekul Glukosa Heksagonal (Kiri Atas) -->
+              <g class="anim-float-rev" transform="translate(18, 16)">
+                <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#E8F5EF" stroke="#4ADE80" stroke-width="3"/>
+                <polygon points="32,12 49,22 49,42 32,52 15,42 15,22" fill="#BBF7D0" opacity="0.55"/>
+                <circle cx="25" cy="30" r="2.5" fill="#0F4D3A"/>
+                <circle cx="39" cy="30" r="2.5" fill="#0F4D3A"/>
+                <path d="M27 37 Q32 42 37 37" stroke="#0F4D3A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <text x="32" y="73" text-anchor="middle" fill="#DCFCE7" font-size="10" font-weight="700" font-family="Plus Jakarta Sans">GLUKOSA</text>
+              </g>
+
+              <!-- Sel Mitokondria Tersenyum Bercahaya: Pabrik Energi (Tengah) -->
+              <g class="anim-float anim-glow" transform="translate(82, 34)">
+                <!-- Membran Luar -->
+                <rect x="6" y="14" width="124" height="72" rx="36" fill="#F7C948" stroke="#FFFFFF" stroke-width="3.5"/>
+                <!-- Lipatan Krista Membran Dalam -->
+                <path d="M24 50 C24 28, 38 28, 38 48 C38 66, 50 66, 50 44 C50 26, 64 26, 64 48 C64 66, 76 66, 76 44 C76 26, 90 26, 90 48 C90 66, 104 66, 104 46"
+                      stroke="#D97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <!-- Wajah Lucu Mitokondria -->
+                <circle cx="52" cy="48" r="4.2" fill="#182620" class="mascot-eye"/>
+                <circle cx="84" cy="48" r="4.2" fill="#182620" class="mascot-eye"/>
+                <circle cx="44" cy="54" r="4" fill="#FB7185" opacity="0.65"/>
+                <circle cx="92" cy="54" r="4" fill="#FB7185" opacity="0.65"/>
+                <path d="M61 55 Q68 63 75 55" stroke="#182620" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                <!-- Percikan Energi ATP -->
+                <path d="M68 0 L63 10 L70 10 L66 19" stroke="#FEF08A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="68" y="103" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="800" font-family="Plus Jakarta Sans">MITOKONDRIA • ATP</text>
+              </g>
+
+              <!-- Tetesan Lemak Oranye Hangat (Kanan) -->
+              <g class="anim-float-rev" transform="translate(216, 18)">
+                <path d="M32 6 C32 6 54 34 54 50 C54 63 44 72 32 72 C20 72 10 63 10 50 C10 34 32 6 32 6 Z"
+                      fill="#F5A442" stroke="#FFF7ED" stroke-width="2.8"/>
+                <ellipse cx="23" cy="43" rx="3.5" ry="7" transform="rotate(-20 23 43)" fill="#FFE4B5" opacity="0.7"/>
+                <circle cx="26" cy="52" r="2.4" fill="#182620"/>
+                <circle cx="38" cy="52" r="2.4" fill="#182620"/>
+                <path d="M28 58 Q32 62 36 58" stroke="#182620" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <text x="32" y="87" text-anchor="middle" fill="#FFEDD5" font-size="10" font-weight="700" font-family="Plus Jakarta Sans">LIPID 9 kkal/g</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 1: BERANDA
+        =============================================================== -->
+        <div id="view-beranda" class="view-section active">
+          <!-- Pencarian Global Materi -->
+          <div class="card" style="margin-bottom:20px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+              <h2 style="font-size:1.05rem; font-weight:800;">🔍 Pencarian Cepat Konsep & Enzim</h2>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Cari: pepsin, kilomikron, kompleks I, GALT, glukoneogenesis, dll.</span>
+            </div>
+            <div class="search-box">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" id="globalSearchInput" class="search-input" placeholder="Ketik kata kunci biokimia gizi di seluruh bab..." />
+            </div>
+            <div id="globalSearchResults" style="margin-top:12px;"></div>
+          </div>
+
+          <!-- Progres Belajar Per Bab -->
+          <div class="section-header">
+            <h2 class="section-title">📊 Progres Belajar Per Bab</h2>
+            <span class="badge badge-mint" id="overallProgressBadge">Total Penguasaan: 0%</span>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:22px;">
+            <!-- Kartu Progres Bab 1 -->
+            <div class="card card-hover" style="border-top: 4px solid var(--ch1-main);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="badge badge-ch1">BAB 1 • PROTEIN</span>
+                <strong id="ch1PctText" style="color:var(--ch1-main);">0%</strong>
+              </div>
+              <h3 style="font-size:1.02rem; margin-bottom:6px;">Metabolisme Protein & Asam Amino</h3>
+              <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+                Pencernaan peptida, 20 asam amino, deaminasi, siklus urea & 7 kerangka karbon.
+              </p>
+              <div class="progress-track" style="margin-bottom:12px;">
+                <div class="progress-fill" id="ch1Bar" style="width:0%; background:var(--ch1-main);"></div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openChapterDirectly(1)">Buka Bab 1 →</button>
+            </div>
+
+            <!-- Kartu Progres Bab 2 -->
+            <div class="card card-hover" style="border-top: 4px solid var(--ch2-main);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="badge badge-ch2">BAB 2 • LEMAK</span>
+                <strong id="ch2PctText" style="color:var(--ch2-main);">0%</strong>
+              </div>
+              <h3 style="font-size:1.02rem; margin-bottom:6px;">Metabolisme Lemak & Lipoprotein</h3>
+              <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+                Misel, jalur eksogen vs endogen, HDL transpor balik, lipolisis & beta-oksidasi.
+              </p>
+              <div class="progress-track" style="margin-bottom:12px;">
+                <div class="progress-fill" id="ch2Bar" style="width:0%; background:var(--ch2-main);"></div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openChapterDirectly(2)">Buka Bab 2 →</button>
+            </div>
+
+            <!-- Kartu Progres Bab 3 -->
+            <div class="card card-hover" style="border-top: 4px solid var(--ch3-main);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="badge badge-ch3">BAB 3 • KARBOHIDRAT</span>
+                <strong id="ch3PctText" style="color:var(--ch3-main);">0%</strong>
+              </div>
+              <h3 style="font-size:1.02rem; margin-bottom:6px;">Karbohidrat, STE & Regulasi Glukosa</h3>
+              <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+                4 tahap respirasi aerob, Kompleks I–V STE, insulin-glukagon, DM & kelainan metabolik.
+              </p>
+              <div class="progress-track" style="margin-bottom:12px;">
+                <div class="progress-fill" id="ch3Bar" style="width:0%; background:var(--ch3-main);"></div>
+              </div>
+              <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openChapterDirectly(3)">Buka Bab 3 →</button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Aktivitas Latihan & Bookmark -->
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size:1.05rem; margin-bottom:12px;">🎯 Rekap Evaluasi & Latihan</h3>
+              <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:10px;">
+                <div style="padding:12px; border-radius:14px; background:var(--bg-subtle);">
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Flashcard Hafal</div>
+                  <div style="font-size:1.25rem; font-weight:800;" id="statFlashcard">0 / 0</div>
+                </div>
+                <div style="padding:12px; border-radius:14px; background:var(--bg-subtle);">
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Skor Kuis Terbaik</div>
+                  <div style="font-size:1.25rem; font-weight:800;" id="statQuizBest">-</div>
+                </div>
+                <div style="padding:12px; border-radius:14px; background:var(--bg-subtle);">
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Uraian Dikuasai</div>
+                  <div style="font-size:1.25rem; font-weight:800;" id="statEssayDone">0 / 15</div>
+                </div>
+                <div style="padding:12px; border-radius:14px; background:var(--bg-subtle);">
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Latihan Urutkan</div>
+                  <div style="font-size:1.25rem; font-weight:800;" id="statSortDone">0 / 3</div>
+                </div>
+              </div>
+              <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
+                <button class="btn btn-primary btn-sm" onclick="switchView('kuis')">Mulai Kuis 45 Soal</button>
+                <button class="btn btn-outline btn-sm" onclick="switchView('uraian')">Simulasi Uraian</button>
+                <button class="btn btn-outline btn-sm" onclick="switchView('tabel')">Contekan Tabel</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="font-size:1.05rem;">⭐ Poin Penting Tersimpan (Bookmark)</h3>
+                <span class="badge badge-mint" id="bookmarkCountBadge">0 item</span>
+              </div>
+              <div id="bookmarkListContainer" style="max-height:220px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 2: MATERI (3 BAB + DIAGRAM ALUR INTERAKTIF)
+        =============================================================== -->
+        <div id="view-materi" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">📚 Materi Kuliah Terstruktur</h2>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Ketuk node diagram alur untuk melihat detail reaksi, dan tandai sub-bab yang sudah dipahami.</p>
+            </div>
+          </div>
+
+          <!-- Tab Pilih Bab -->
+          <div class="chapter-tabs" id="chapterTabs">
+            <button class="ch-tab active" data-ch="1">
+              <span><strong>Bab 1:</strong> Protein & Asam Amino</span>
+              <span class="badge badge-ch1" id="tabCh1Badge">0%</span>
+            </button>
+            <button class="ch-tab" data-ch="2">
+              <span><strong>Bab 2:</strong> Metabolisme Lemak</span>
+              <span class="badge badge-ch2" id="tabCh2Badge">0%</span>
+            </button>
+            <button class="ch-tab" data-ch="3">
+              <span><strong>Bab 3:</strong> Karbohidrat & STE</span>
+              <span class="badge badge-ch3" id="tabCh3Badge">0%</span>
+            </button>
+          </div>
+
+          <!-- Diagram Alur Interaktif Bab Aktif -->
+          <div class="diagram-box" id="interactiveDiagramContainer"></div>
+
+          <!-- Daftar Accordion Topik Materi -->
+          <div id="chapterTopicsContainer"></div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 3: FLASHCARD
+        =============================================================== -->
+        <div id="view-flashcard" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🃏 Flashcard Istilah Biokimia Gizi</h2>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Ketuk kartu untuk membalik istilah dan definisi/fungsinya.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <select id="fcFilterChapter" class="btn btn-outline btn-sm">
+                <option value="all">Semua Bab</option>
+                <option value="1">Bab 1: Protein</option>
+                <option value="2">Bab 2: Lemak</option>
+                <option value="3">Bab 3: Karbohidrat & STE</option>
+                <option value="review">Perlu Diulang Saja</option>
+              </select>
+              <button class="btn btn-outline btn-sm" id="fcShuffleBtn">🔀 Acak Kartu</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+            <span class="badge badge-mint" id="fcCounterBadge">Kartu 1 dari 30</span>
+            <span class="badge badge-ch1" id="fcChapterBadge">Bab 1: Protein</span>
+            <span class="badge" style="background:var(--bg-subtle);" id="fcStatusBadge">Belum Ditandai</span>
+          </div>
+
+          <div class="flashcard-scene" id="flashcardScene" role="button" tabindex="0" aria-label="Balik kartu flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">ISTILAH / KONSEP (Ketuk untuk balik)</span>
+                <h3 id="fcFrontText" style="font-size:1.45rem; font-weight:800;">Memuat...</h3>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span style="font-size:0.75rem; font-weight:700; color:#F7C948; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">PENJELASAN & FUNGSI</span>
+                <p id="fcBackText" style="font-size:1.02rem; line-height:1.55; max-width:520px;">Memuat...</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; max-width:640px; margin:0 auto;">
+            <button class="btn btn-outline" id="fcPrevBtn">← Sebelumnya</button>
+            <button class="btn btn-danger" id="fcRepeatBtn">↻ Ulangi Nanti</button>
+            <button class="btn btn-primary" id="fcKnownBtn">✓ Sudah Hafal</button>
+            <button class="btn btn-outline" id="fcNextBtn">Berikutnya →</button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 4: KUIS PILIHAN GANDA (45 SOAL)
+        =============================================================== -->
+        <div id="view-kuis" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🧠 Kuis Pilihan Ganda (45 Soal)</h2>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Uji pemahamanmu per bab (15 soal) atau campuran seluruh bab.</p>
+            </div>
+          </div>
+
+          <!-- Pengaturan Mulai Kuis -->
+          <div class="card" id="quizSetupCard" style="margin-bottom:18px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">Pilih Paket Soal Kuis</h3>
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div>
+                <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">Cakupan Materi:</label>
+                <select id="quizScopeSelect" class="search-input" style="padding-left:14px;">
+                  <option value="all">Semua Bab (Gabungan Acak)</option>
+                  <option value="1">Bab 1: Protein & Asam Amino (15 Soal)</option>
+                  <option value="2">Bab 2: Metabolisme Lemak (15 Soal)</option>
+                  <option value="3">Bab 3: Karbohidrat, STE & Kelainan (15 Soal)</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">Jumlah Soal:</label>
+                <select id="quizCountSelect" class="search-input" style="padding-left:14px;">
+                  <option value="15">15 Soal (Standar Bab)</option>
+                  <option value="30">30 Soal (Latihan Intensif)</option>
+                  <option value="45">45 Soal (Paket Lengkap Semua Bab)</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="startQuizBtn">🚀 Mulai Kuis Sekarang</button>
+          </div>
+
+          <!-- Area Pengerjaan Kuis -->
+          <div class="card" id="quizPlayCard" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <span class="badge badge-mint" id="quizProgressText">Soal 1 / 15</span>
+              <span class="badge badge-ch2" id="quizLiveScore">Skor: 0</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:18px;">
+              <div class="progress-fill" id="quizProgressBar" style="width:0%; background:#0F4D3A;"></div>
+            </div>
+
+            <div style="margin-bottom:8px;">
+              <span class="badge badge-ch1" id="quizQuestionTag">Bab 1</span>
+            </div>
+            <h3 id="quizQuestionText" style="font-size:1.12rem; margin-bottom:16px; line-height:1.45;">Pertanyaan...</h3>
+
+            <div id="quizOptionsBox"></div>
+
+            <div id="quizFeedbackBox" style="display:none; margin-top:14px; padding:14px; border-radius:14px; background:var(--bg-subtle); border-left:4px solid #0F4D3A;">
+              <strong id="quizFeedbackTitle" style="display:block; margin-bottom:4px;"></strong>
+              <p id="quizFeedbackExp" style="font-size:0.9rem;"></p>
+            </div>
+
+            <div style="margin-top:16px; display:flex; justify-content:space-between; gap:10px;">
+              <button class="btn btn-outline btn-sm" id="quitQuizBtn">Keluar Kuis</button>
+              <button class="btn btn-primary" id="nextQuizBtn" style="display:none;">Soal Berikutnya →</button>
+            </div>
+          </div>
+
+          <!-- Hasil Akhir Kuis -->
+          <div class="card" id="quizResultCard" style="display:none; text-align:center; padding:30px 20px;">
+            <div style="font-size:2.6rem; margin-bottom:8px;" id="quizResultEmoji">🎉</div>
+            <h3 style="font-size:1.5rem; margin-bottom:6px;" id="quizResultTitle">Kuis Selesai!</h3>
+            <p style="color:var(--text-muted); margin-bottom:14px;" id="quizResultSub">Ringkasan hasil pengerjaan Anda</p>
+            <div style="font-size:2.4rem; font-weight:800; color:#0F4D3A; margin-bottom:16px;" id="quizFinalScore">85%</div>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="retryQuizBtn">↻ Ulangi Kuis</button>
+              <button class="btn btn-outline" onclick="switchView('materi')">Kembali ke Materi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 5: LATIHAN URAIAN & MODE SIMULASI TIMER
+        =============================================================== -->
+        <div id="view-uraian" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">✍️ Latihan Uraian Analitis (15 Soal)</h2>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Latih kemampuan menjelaskan mekanisme metabolisme secara runtut seperti ujian esai.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm active" id="modeLatihanUraianBtn">📖 Mode Latihan Bebas</button>
+              <button class="btn btn-gold btn-sm" id="modeSimulasiUraianBtn">⏱ Mode Simulasi Ujian (5 Soal)</button>
+            </div>
+          </div>
+
+          <!-- Mode Latihan Bebas (15 Soal) -->
+          <div id="essayFreeMode">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+              <button class="btn btn-outline btn-sm essay-filter active" data-ef="all">Semua (15)</button>
+              <button class="btn btn-outline btn-sm essay-filter" data-ef="1">Bab 1: Protein (5)</button>
+              <button class="btn btn-outline btn-sm essay-filter" data-ef="2">Bab 2: Lemak (5)</button>
+              <button class="btn btn-outline btn-sm essay-filter" data-ef="3">Bab 3: Karbohidrat (5)</button>
+            </div>
+            <div id="essayListContainer"></div>
+          </div>
+
+          <!-- Mode Simulasi Ujian 5 Soal dengan Timer -->
+          <div id="essaySimMode" style="display:none;">
+            <div class="card" id="simSetupBox" style="text-align:center; padding:28px 20px;">
+              <h3>⏱ Simulasi Ujian Esai Metabolisme Energi</h3>
+              <p style="color:var(--text-muted); max-width:540px; margin:8px auto 16px;">
+                Anda akan mengerjakan <strong>5 soal uraian acak</strong> dari seluruh bab dengan batas waktu <strong>15 menit</strong>. Di akhir sesi, jawaban Anda akan dibandingkan langsung dengan kerangka jawaban kunci.
+              </p>
+              <button class="btn btn-primary" id="startSimBtn">Mulai Simulasi 15 Menit</button>
+            </div>
+
+            <div class="card" id="simActiveBox" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div style="display:flex; gap:6px;" id="simStepPills"></div>
+                <div class="badge badge-ch2" style="font-size:0.9rem; padding:6px 12px;" id="simTimerDisplay">⏱ 15:00</div>
+              </div>
+              <span class="badge badge-ch1" id="simQTag" style="margin-bottom:8px;">Bab 1</span>
+              <h3 id="simQText" style="font-size:1.1rem; margin-bottom:10px;">Pertanyaan simulasi...</h3>
+              <textarea id="simTextarea" class="essay-textarea" style="min-height:150px;" placeholder="Tuliskan analisis jawaban Anda secara lengkap di sini..."></textarea>
+              <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" id="simPrevBtn">← Sebelumnya</button>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-outline btn-sm" id="simNextBtn">Berikutnya →</button>
+                  <button class="btn btn-primary btn-sm" id="simFinishBtn">✓ Kumpulkan & Evaluasi</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="simReviewBox" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 6: LATIHAN URUTKAN (DRAG & TAP)
+        =============================================================== -->
+        <div id="view-urutkan" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🔢 Latihan Urutkan Tahapan Biokimia</h2>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Susun tahapan dari awal hingga akhir dengan menggeser (drag) atau menekan tombol panah ▲ ▼.</p>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;" id="sortChallengeTabs"></div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <div>
+                <span class="badge badge-mint" id="sortTag">Tantangan 1</span>
+                <h3 id="sortTitle" style="font-size:1.15rem; margin-top:6px;">Judul Tantangan</h3>
+              </div>
+              <button class="btn btn-outline btn-sm" id="sortShuffleBtn">🔀 Acak Ulang</button>
+            </div>
+
+            <div id="sortItemsContainer" style="margin:14px 0;"></div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="sortCheckBtn">✓ Periksa Urutan</button>
+            </div>
+
+            <div id="sortFeedbackBox" style="display:none; margin-top:14px; padding:14px; border-radius:14px; background:var(--bg-mint);"></div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             VIEW 7: TABEL CEPAT (CONTEKAN 1 HALAMAN)
+        =============================================================== -->
+        <div id="view-tabel" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">📋 Tabel Cepat (Contekan 1 Halaman)</h2>
+              <p style="font-size:0.88rem; color:var(--text-muted);">Ringkasan komparatif 6 topik krusial untuk tinjauan cepat sebelum praktikum atau ujian.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨 Cetak / Simpan PDF</button>
+          </div>
+
+          <div id="cheatTablesContainer" style="display:flex; flex-direction:column; gap:18px;"></div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM TAB BAR -->
+  <nav class="bottom-nav" id="mobileBottomNav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn active" data-target="beranda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button class="bnav-btn" data-target="materi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Materi</span>
+      </button>
+      <button class="bnav-btn" data-target="flashcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+        <span>Kartu</span>
+      </button>
+      <button class="bnav-btn" data-target="kuis">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+        <span>Kuis</span>
+      </button>
+      <button class="bnav-btn" data-target="uraian">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Uraian</span>
+      </button>
+      <button class="bnav-btn" data-target="urutkan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Urutkan</span>
+      </button>
+      <button class="bnav-btn" data-target="tabel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/></svg>
+        <span>Tabel</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL MODE KILAT 10 MENIT -->
+  <div class="modal-backdrop" id="quickModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div>
+          <span class="badge badge-ch2">⚡ SPRINT BELAJAR TERPADU</span>
+          <h3 style="font-size:1.25rem; margin-top:4px;">Mode Kilat 10 Menit</h3>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge badge-mint" id="quickTimerBadge" style="font-size:0.9rem;">⏱ 10:00</span>
+          <button class="btn btn-outline btn-sm" id="closeQuickModalBtn">✕</button>
+        </div>
+      </div>
+      <div id="quickModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI RESET -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box" style="max-width:420px; text-align:center;">
+      <h3 style="margin-bottom:8px;">Reset Semua Progres?</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:18px;">
+        Seluruh tanda materi selesai, bookmark, status flashcard, skor kuis, dan uraian yang tersimpan di perangkat ini akan dihapus.
+      </p>
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <button class="btn btn-outline" id="cancelResetBtn">Batal</button>
+        <button class="btn btn-danger" id="confirmResetBtn">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastMsg">Tersimpan!</div>
+
+  <script>
+    /* =========================================================================
+       DATA MATERI LENGKAP (PERSIS SESUAI KURIKULUM & KETENTUAN)
+    ========================================================================= */
+    const CHAPTER_DIAGRAMS = {
+      1: {
+        title: "Diagram Alur Interaktif: Pencernaan Protein & Nasib Asam Amino",
+        subtitle: "Ketuk tiap tahap di bawah ini untuk melihat enzim, lokasi, dan hasil reaksinya:",
+        steps: [
+          {
+            num: "Tahap 1",
+            title: "Mulut (Mekanis)",
+            detail: "Di mulut hanya terjadi pencernaan mekanis (pengunyahan) untuk memperkecil ukuran partikel makanan tanpa enzim pemecah protein."
+          },
+          {
+            num: "Tahap 2",
+            title: "Lambung (HCl & Pepsin)",
+            detail: "HCl mendenaturasi struktur protein dan mengaktifkan pepsinogen menjadi pepsin, yang memecah protein menjadi polipeptida."
+          },
+          {
+            num: "Tahap 3",
+            title: "Usus Halus (Protease)",
+            detail: "Pankreas mengeluarkan tripsin, kimotripsin, dan elastase untuk memecah polipeptida menjadi oligopeptida serta di/tripeptida. Peptidase di permukaan sel usus memecahnya menjadi asam amino individu lalu diserap masuk ke darah."
+          },
+          {
+            num: "Tahap 4A",
+            title: "Pool Asam Amino & Anabolisme",
+            detail: "Asam amino membentuk 'pool asam amino' untuk membuat enzim, hormon (insulin), antibodi, struktur sel (kolagen, aktin, miosin), dan protein transport (hemoglobin)."
+          },
+          {
+            num: "Tahap 4B",
+            title: "Deaminasi & Siklus Urea",
+            detail: "Katabolisme melepaskan gugus amino (deaminasi di hati oleh transaminase & deaminase) menjadi amonia beracun + kerangka karbon. Amonia + CO2 di hati diubah lewat siklus urea menjadi urea (larut air, tidak beracun), masuk darah, disaring ginjal, dan dibuang lewat urine. Kerangka karbon masuk ke 7 molekul menuju siklus Krebs, glukoneogenesis, atau lipogenesis."
+          }
+        ]
+      },
+      2: {
+        title: "Diagram Alur Interaktif: Jalur Eksogen, Endogen & Transpor Balik Kolesterol",
+        subtitle: "Ketuk setiap tahapan transpor lipid dan lipoprotein berikut:",
+        steps: [
+          {
+            num: "Pencernaan",
+            title: "Mulut → Lambung → Usus Halus",
+            detail: "Mulut mencerna secara mekanis → lipase lambung memecah sebagian trigliserida → di usus halus garam empedu mengemulsi lemak dan lipase pankreas menghidrolisis trigliserida."
+          },
+          {
+            num: "Penyerapan",
+            title: "Misel → Enterosit",
+            detail: "Garam empedu bersama hasil cerna membentuk misel agar lipid dapat masuk ke sel enterosit usus halus, lalu dikemas menjadi lipoprotein."
+          },
+          {
+            num: "Jalur Eksogen",
+            title: "Kilomikron → Limfatik → LPL",
+            detail: "Lemak makanan yang diserap usus dikemas menjadi kilomikron → masuk sirkulasi lewat sistem limfatik → enzim lipoprotein lipase (LPL) melepas asam lemak untuk energi/penyimpanan → sisa kilomikron diambil hati."
+          },
+          {
+            num: "Jalur Endogen",
+            title: "Hati → VLDL → IDL → LDL",
+            detail: "Hati membentuk trigliserida dan kolesterol lalu mengemasnya dalam VLDL ke jaringan → LPL memecah trigliserida sehingga VLDL berubah menjadi IDL → IDL berubah menjadi LDL yang kaya kolesterol untuk dibawa ke jaringan (bila berlebih menumpuk di dinding arteri)."
+          },
+          {
+            num: "Reverse Transport",
+            title: "HDL → Ester Kolesterol → Hati",
+            detail: "HDL mengambil kelebihan kolesterol dari jaringan perifer dan makrofag → diubah menjadi ester kolesterol di dalam HDL → dibawa kembali ke hati → dikeluarkan lewat empedu."
+          }
+        ]
+      },
+      3: {
+        title: "Diagram Alur Interaktif: 4 Tahap Respirasi Aerob & Rantai Transpor Elektron",
+        subtitle: "Ketuk setiap tahap pembangkitan ATP di pabrik energi sel (mitokondria):",
+        steps: [
+          {
+            num: "Tahap 1",
+            title: "Glikolisis (Sitosol)",
+            detail: "Berlangsung di sitosol: 1 molekul glukosa dipecah menjadi 2 piruvat, menghasilkan 2 ATP dan 2 NADH. Pada kondisi anaerob hanya tahap ini yang berjalan (menghasilkan 2 ATP)."
+          },
+          {
+            num: "Tahap 2",
+            title: "Dekarboksilasi Oksidatif",
+            detail: "Berlangsung di matriks mitokondria: 2 piruvat diubah menjadi 2 asetil-KoA dan menghasilkan 2 NADH."
+          },
+          {
+            num: "Tahap 3",
+            title: "Siklus Krebs (Matriks)",
+            detail: "Berlangsung di matriks mitokondria: mengoksidasi asetil-KoA dan menghasilkan ATP, 6 NADH, serta 2 FADH2."
+          },
+          {
+            num: "Tahap 4A",
+            title: "STE Kompleks I – IV (Krista)",
+            detail: "Di membran dalam mitokondria (krista): NADH masuk Kompleks I (pompa 4 H+, setara ~2,5–3 ATP); FADH2 masuk Kompleks II (tidak memompa H+, setara ~1,5–2 ATP); Kompleks III sitokrom bc1 (pompa 4 H+); Kompleks IV sitokrom c oksidase mentransfer elektron ke O2 sebagai akseptor akhir (pompa 2 H+)."
+          },
+          {
+            num: "Tahap 4B",
+            title: "ATP Sintase (Kompleks V)",
+            detail: "Pompa H+ menciptakan gradien elektrokimia proton (proton motive force) di ruang antarmembran. H+ mengalir balik melewati ATP sintase (Kompleks V) menyatukan ADP + Pi menjadi ATP. Total 1 glukosa aerob menghasilkan 30–32 ATP."
+          }
+        ]
+      }
+    };
+
+    const TOPICS_DATA = [
+      /* ================= BAB 1 ================= */
+      {
+        id: "b1_t1",
+        ch: 1,
+        title: "1.1 Konsep Dasar Protein, Proporsi Energi & Faktor Pencernaan",
+        facts: [
+          {
+            id: "f1_1",
+            html: "<span class='kw'>Protein</span> adalah biomolekul rantai panjang asam amino yang diikat oleh <span class='kw'>ikatan peptida</span>. Asam amino terutama digunakan untuk sintesis protein; bila asupan glukosa rendah dapat diubah menjadi glukosa lewat <span class='kw'>glukoneogenesis</span> (pembentukan glukosa baru dari prekursor nonkarbohidrat)."
+          },
+          {
+            id: "f1_2",
+            html: "<span class='kw'>Glukoneogenesis</span> dan <span class='kw'>glikogenolisis</span> sangat penting sebagai mekanisme back-up glukosa saat puasa. Proporsi konsumsi protein dianjurkan sekitar <span class='kw'>15% energi</span> total."
+          },
+          {
+            id: "f1_3",
+            html: "<span class='kw'>Faktor yang memengaruhi metabolisme protein</span>: sumber protein, ukuran partikel, perlakuan sebelum atau saat pemrosesan, jumlah makanan, suhu, pH, serta kerja kelenjar pencernaan."
+          }
+        ]
+      },
+      {
+        id: "b1_t2",
+        ch: 1,
+        title: "1.2 Klasifikasi 20 Asam Amino (Esensial, Non-Esensial, Kondisional)",
+        facts: [
+          {
+            id: "f1_4",
+            html: "<span class='kw'>9 Asam Amino ESENSIAL</span> (tidak disintesis tubuh, wajib dari makanan): <span class='kw'>histidin</span> (pertumbuhan, sel darah merah, saraf), <span class='kw'>isoleusin (BCAA)</span>, <span class='kw'>leusin (BCAA)</span> (sintesis protein otot, gula darah, penyembuhan luka), <span class='kw'>lisin</span> (hormon, kolagen, penyerapan kalsium, imun), <span class='kw'>metionin</span> (sulfur, detoksifikasi, prekursor sistein), <span class='kw'>fenilalanin</span> (prekursor tirosin, dopamin, epinefrin), <span class='kw'>treonin</span> (kolagen, enamel gigi, metabolisme lemak), <span class='kw'>triptofan</span> (prekursor serotonin & melatonin), dan <span class='kw'>valin (BCAA)</span> (koordinasi otot, perbaikan jaringan)."
+          },
+          {
+            id: "f1_5",
+            html: "<span class='kw'>Asam Amino NON-ESENSIAL</span>: <span class='kw'>alanin</span> (siklus glukosa-alanin), <span class='kw'>asparagin</span>, <span class='kw'>asam aspartat</span> (siklus urea, sintesis DNA/RNA), dan <span class='kw'>asam glutamat</span> (neurotransmitter eksitatori utama)."
+          },
+          {
+            id: "f1_6",
+            html: "<span class='kw'>Asam Amino KONDISIONAL</span> (menjadi esensial saat sakit atau stres): <span class='kw'>arginin</span> (hormon pertumbuhan, imun, prekursor nitrat oksida), <span class='kw'>sistein</span> (glutathione, rambut-kuku-kulit), <span class='kw'>glutamin</span> (energi sel imun & sel usus), <span class='kw'>tirosin</span> (dari fenilalanin; dopamin, epinefrin), <span class='kw'>glisin</span> (kolagen, kreatin, neurotransmitter inhibitor), <span class='kw'>prolin</span> (kolagen), dan <span class='kw'>serin</span> (metabolisme lemak, imun)."
+          }
+        ]
+      },
+      {
+        id: "b1_t3",
+        ch: 1,
+        title: "1.3 Tiga Tahap Metabolisme, Pencernaan & Anabolisme Protein",
+        facts: [
+          {
+            id: "f1_7",
+            html: "<span class='kw'>Tiga tahap metabolisme protein</span>: (1) pencernaan dan penyerapan, (2) pemecahan dan sintesis di hati dan jaringan, serta (3) pembuangan sisa nitrogen di hati dan ginjal."
+          },
+          {
+            id: "f1_8",
+            html: "<span class='kw'>Pencernaan protein</span>: mulut hanya mekanis; di lambung <span class='kw'>HCl</span> mendenaturasi protein dan mengaktifkan <span class='kw'>pepsin</span> untuk memecah protein menjadi polipeptida; di usus halus pankreas mengeluarkan <span class='kw'>tripsin, kimotripsin, dan elastase</span> memecah polipeptida menjadi oligopeptida dan di/tripeptida; lalu <span class='kw'>peptidase</span> di permukaan sel usus memecahnya menjadi asam amino individu yang diserap masuk ke darah."
+          },
+          {
+            id: "f1_9",
+            html: "<span class='kw'>Anabolisme protein</span>: asam amino membentuk <span class='kw'>pool asam amino</span> yang dipakai membuat enzim, hormon (<span class='kw'>insulin</span>), antibodi, struktur sel (<span class='kw'>kolagen, aktin, miosin</span>), serta protein transport (<span class='kw'>hemoglobin</span>)."
+          }
+        ]
+      },
+      {
+        id: "b1_t4",
+        ch: 1,
+        title: "1.4 Katabolisme, Deaminasi, Siklus Urea & Keseimbangan Nitrogen",
+        facts: [
+          {
+            id: "f1_10",
+            html: "<span class='kw'>Katabolisme & Deaminasi</span>: pelepasan gugus amino terutama di hati oleh enzim <span class='kw'>transaminase dan deaminase</span> menghasilkan <span class='kw'>amonia beracun</span> + kerangka karbon. Kerangka karbon diubah menjadi energi, glukosa (glukoneogenesis), atau lemak (lipogenesis)."
+          },
+          {
+            id: "f1_11",
+            html: "<span class='kw'>Siklus urea</span>: amonia + CO2 di hati diubah menjadi <span class='kw'>urea</span> (larut air, tidak beracun), masuk ke darah, disaring oleh ginjal, dan dibuang lewat urine."
+          },
+          {
+            id: "f1_12",
+            html: "<span class='kw'>Keseimbangan nitrogen</span>: <span class='kw'>positif</span> (sintesis > katabolisme; pada pertumbuhan, penyembuhan, reproduksi), <span class='kw'>seimbang</span> (dewasa sehat), dan <span class='kw'>negatif</span> (sintesis < katabolisme; pada kelaparan dan sakit)."
+          }
+        ]
+      },
+      {
+        id: "b1_t5",
+        ch: 1,
+        title: "1.5 Nasib Kerangka Karbon, Glukogenik vs Ketogenik & Biosintesis",
+        facts: [
+          {
+            id: "f1_13",
+            html: "Kerangka karbon 20 asam amino disalurkan menjadi <span class='kw'>7 molekul</span>: <span class='kw'>asetil-KoA, asetoasetil-KoA, piruvat, alfa-ketoglutarat, suksinil-KoA, fumarat, dan oksaloasetat</span>."
+          },
+          {
+            id: "f1_14",
+            html: "<span class='kw'>Ketogenik murni</span> (menjadi asetil-KoA/asetoasetil-KoA): <span class='kw'>leusin, lisin</span>. <span class='kw'>Glukogenik + ketogenik</span>: <span class='kw'>isoleusin, fenilalanin, triptofan, tirosin</span>. Sisanya (14 asam amino) bersifat <span class='kw'>glukogenik</span>: alanin, arginin, asparagin, aspartat, sistein, glutamat, glutamin, glisin, histidin, metionin, prolin, serin, treonin, valin."
+          },
+          {
+            id: "f1_15",
+            html: "<span class='kw'>3 pintu masuk siklus Krebs</span>: (1) <span class='kw'>Asetil-KoA</span>: leusin, lisin, fenilalanin, tirosin, triptofan; (2) <span class='kw'>alfa-ketoglutarat</span>: glutamat, glutamin, prolin, arginin, histidin; (3) <span class='kw'>oksaloasetat</span>: aspartat, asparagin. Jalur lain via <span class='kw'>piruvat</span>: alanin, serin, sistein, glisin."
+          },
+          {
+            id: "f1_16",
+            html: "<span class='kw'>Biosintesis asam amino non-esensial di hati</span>: alfa-ketoglutarat → glutamat → glutamin; piruvat → alanin; oksaloasetat → aspartat → asparagin; 3-fosfogliserat → serin; serin → glisin; glutamat → prolin → hidroksiprolin; metionin + serin → sistein; fenilalanin → tirosin; lisin → hidroksilisin."
+          }
+        ]
+      },
+
+      /* ================= BAB 2 ================= */
+      {
+        id: "b2_t1",
+        ch: 2,
+        title: "2.1 Fungsi, 4 Jenis Lemak, Pencernaan & Pembentukan Misel",
+        facts: [
+          {
+            id: "f2_1",
+            html: "<span class='kw'>Fungsi lemak</span>: sumber energi padat (<span class='kw'>9 kkal/gram</span>), cadangan energi jangka panjang, komponen membran sel, serta membantu penyerapan vitamin larut lemak (<span class='kw'>vitamin A, D, E, K</span>). Ketidakseimbangan lemak meningkatkan risiko penyakit metabolik dan kardiovaskular."
+          },
+          {
+            id: "f2_2",
+            html: "<span class='kw'>4 jenis lemak</span>: <span class='kw'>trigliserida</span> (cadangan energi), <span class='kw'>kolesterol</span> (prekursor hormon steroid & garam empedu), <span class='kw'>fosfolipid</span> (komponen utama membran sel), dan <span class='kw'>asam lemak</span> (jenuh dan tak jenuh)."
+          },
+          {
+            id: "f2_3",
+            html: "<span class='kw'>Pencernaan & Penyerapan</span>: mulut (mekanis) → <span class='kw'>lipase lambung</span> memecah sebagian trigliserida → di usus halus <span class='kw'>garam empedu</span> mengemulsi lemak dan <span class='kw'>lipase pankreas</span> menghidrolisis trigliserida. Garam empedu + hasil cerna membentuk <span class='kw'>misel</span> → lipid masuk <span class='kw'>enterosit</span> → dikemas menjadi lipoprotein → diangkut lewat sirkulasi."
+          }
+        ]
+      },
+      {
+        id: "b2_t2",
+        ch: 2,
+        title: "2.2 Lipoprotein: Jalur Eksogen, Endogen & Transpor Balik Kolesterol",
+        facts: [
+          {
+            id: "f2_4",
+            html: "<span class='kw'>Jenis Lipoprotein</span>: <span class='kw'>kilomikron & VLDL</span> (mengangkut trigliserida dari usus/hati ke jaringan); <span class='kw'>LDL</span> (membawa kolesterol ke jaringan, bila berlebih menumpuk di dinding arteri); <span class='kw'>HDL</span> (mengambil kelebihan kolesterol dan membawanya kembali ke hati)."
+          },
+          {
+            id: "f2_5",
+            html: "<span class='kw'>Jalur eksogen</span>: lemak makanan diserap usus → dikemas menjadi <span class='kw'>kilomikron</span> → masuk sirkulasi lewat <span class='kw'>sistem limfatik</span> → enzim <span class='kw'>LPL (lipoprotein lipase)</span> melepas asam lemak untuk energi atau penyimpanan → sisa kilomikron diambil oleh hati."
+          },
+          {
+            id: "f2_6",
+            html: "<span class='kw'>Jalur endogen</span>: hati membentuk trigliserida & kolesterol → dilepas sebagai <span class='kw'>VLDL</span> ke jaringan → LPL memecah trigliserida sehingga VLDL menjadi <span class='kw'>IDL</span> → IDL berubah menjadi <span class='kw'>LDL</span> yang kaya kolesterol."
+          },
+          {
+            id: "f2_7",
+            html: "<span class='kw'>Transpor balik kolesterol</span>: <span class='kw'>HDL</span> mengambil kelebihan kolesterol dari jaringan perifer & makrofag → diubah menjadi ester kolesterol di dalam HDL → dibawa kembali ke hati → dikeluarkan lewat empedu."
+          }
+        ]
+      },
+      {
+        id: "b2_t3",
+        ch: 2,
+        title: "2.3 Lipolisis, Beta-Oksidasi, Regulasi Hormon & Gangguan Metabolisme Lemak",
+        facts: [
+          {
+            id: "f2_8",
+            html: "<span class='kw'>Lipolisis & beta-oksidasi</span>: trigliserida di <span class='kw'>jaringan adiposa</span> dipecah menjadi asam lemak bebas + gliserol → asam lemak mengalami <span class='kw'>beta-oksidasi di matriks mitokondria</span> menghasilkan <span class='kw'>asetil-KoA</span> untuk produksi ATP."
+          },
+          {
+            id: "f2_9",
+            html: "<span class='kw'>Regulasi hormon</span>: saat kenyang <span class='kw'>insulin</span> naik memicu lipogenesis/penyimpanan lemak di <span class='kw'>jaringan adiposa</span>. Saat puasa <span class='kw'>glukagon, adrenalin, dan kortisol</span> naik memicu lipolisis. Hormon lainnya: <span class='kw'>hormon pertumbuhan</span> (mobilisasi lemak), <span class='kw'>leptin</span> (sinyal kenyang ke otak), dan <span class='kw'>adiponektin</span> (meningkatkan oksidasi lemak)."
+          },
+          {
+            id: "f2_10",
+            html: "<span class='kw'>Gangguan & Pencegahan</span>: gangguan meliputi dislipidemia, aterosklerosis, obesitas, resistensi insulin, fatty liver, dan malabsorpsi lemak dengan dampak penyakit kardiovaskular, DM tipe 2, perlemakan hati, serta hipertensi. Pencegahan: gizi seimbang, batasi lemak jenuh/trans/gula, pilih lemak sehat (ikan, alpukat, kacang, minyak zaitun), olahraga minimal 150 menit/minggu, jaga berat badan ideal, dan cek profil lipid berkala."
+          }
+        ]
+      },
+
+      /* ================= BAB 3 ================= */
+      {
+        id: "b3_t1",
+        ch: 3,
+        title: "3.1 Fungsi Karbohidrat & 4 Tahap Respirasi Aerob",
+        facts: [
+          {
+            id: "f3_1",
+            html: "<span class='kw'>Fungsi karbohidrat</span>: katabolisme (memecah glukosa menjadi ATP), anabolisme (sintesis glikogen), dan <span class='kw'>protein sparing</span> (menghemat protein agar tidak dipecah untuk energi). <span class='kw'>Otak dan eritrosit</span> sangat bergantung pada glukosa karena tidak dapat mengoksidasi lemak secara efisien."
+          },
+          {
+            id: "f3_2",
+            html: "<span class='kw'>4 tahap respirasi aerob</span>: (1) <span class='kw'>Glikolisis di sitosol</span>: glukosa → 2 piruvat, 2 ATP, 2 NADH; (2) <span class='kw'>Dekarboksilasi oksidatif</span> di matriks mitokondria: piruvat → asetil-KoA + 2 NADH; (3) <span class='kw'>Siklus Krebs</span> di matriks: menghasilkan ATP, 6 NADH, 2 FADH2; (4) <span class='kw'>Transpor elektron</span> di membran dalam mitokondria: menghasilkan porsi ATP terbesar."
+          }
+        ]
+      },
+      {
+        id: "b3_t2",
+        ch: 3,
+        title: "3.2 Rantai Transpor Elektron (STE) & Fosforilasi Oksidatif",
+        facts: [
+          {
+            id: "f3_3",
+            html: "<span class='kw'>STE (Sistem Transpor Elektron)</span>: rangkaian kompleks protein & pembawa elektron lewat reaksi redoks di membran dalam mitokondria (<span class='kw'>krista</span> memperluas permukaan). Tujuannya mengubah energi elektron dari NADH & FADH2 menjadi gradien proton."
+          },
+          {
+            id: "f3_4",
+            html: "<span class='kw'>NADH vs FADH2</span>: <span class='kw'>NADH</span> memberikan elektron ke <span class='kw'>Kompleks I</span> (setara sekitar <span class='kw'>2,5–3 ATP</span>); sedangkan <span class='kw'>FADH2</span> memberikan elektron ke <span class='kw'>Kompleks II</span> (setara sekitar <span class='kw'>1,5–2 ATP</span>)."
+          },
+          {
+            id: "f3_5",
+            html: "<span class='kw'>4 Kompleks STE</span>: <span class='kw'>Kompleks I</span> NADH dehidrogenase (memompa 4 H+); <span class='kw'>Kompleks II</span> suksinat dehidrogenase (tidak memompa H+); <span class='kw'>Kompleks III</span> sitokrom bc1 (memompa 4 H+); <span class='kw'>Kompleks IV</span> sitokrom c oksidase, mentransfer elektron ke <span class='kw'>O2 sebagai akseptor akhir</span> (memompa 2 H+)."
+          },
+          {
+            id: "f3_6",
+            html: "<span class='kw'>Fosforilasi oksidatif</span>: pompa H+ (Kompleks I, III, IV) membentuk gradien elektrokimia proton (<span class='kw'>proton motive force</span>) di ruang antarmembran; H+ mengalir balik lewat <span class='kw'>ATP sintase (Kompleks V)</span> sehingga ADP + Pi menjadi ATP. Total 1 glukosa aerob = <span class='kw'>30–32 ATP</span>; anaerob (glikolisis saja) = <span class='kw'>2 ATP</span>."
+          }
+        ]
+      },
+      {
+        id: "b3_t3",
+        ch: 3,
+        title: "3.3 Homeostasis Glukosa Darah, Insulin-Glukagon & Glukoneogenesis",
+        facts: [
+          {
+            id: "f3_7",
+            html: "<span class='kw'>Glukosa darah normal (PERKENI)</span>: puasa <span class='kw'>70–99 mg/dL</span>; 2 jam setelah makan <span class='kw'>< 140 mg/dL</span>. Tiga sumber glukosa darah: penyerapan usus, glikogenolisis hati, dan glukoneogenesis."
+          },
+          {
+            id: "f3_8",
+            html: "<span class='kw'>Insulin vs Glukagon</span>: <span class='kw'>Insulin</span> (dari sel beta pankreas, saat gula darah tinggi) mendorong penyerapan glukosa dan sintesis glikogen (<span class='kw'>glikogenesis</span>). <span class='kw'>Glukagon</span> (dari sel alfa pankreas, saat gula darah turun) memicu pemecahan glikogen hati (<span class='kw'>glikogenolisis</span>)."
+          },
+          {
+            id: "f3_9",
+            html: "<span class='kw'>Glukoneogenesis</span>: pembentukan glukosa baru dari prekursor non-karbohidrat saat glikogen menipis. Bahan utamanya: <span class='kw'>asam laktat (siklus Cori)</span>, <span class='kw'>gliserol</span> (dari lipolisis), dan <span class='kw'>asam amino glukogenik</span> (misalnya <span class='kw'>alanin</span>)."
+          },
+          {
+            id: "f3_10",
+            html: "<span class='kw'>Faktor regulasi glukosa</span>: faktor internal (hormon insulin-glukagon, hormon stres kortisol & epinefrin, sensitivitas reseptor) dan faktor eksternal (asupan karbohidrat sederhana indeks glikemik tinggi, aktivitas fisik melalui translokasi <span class='kw'>GLUT4</span>, serta pola dan waktu makan)."
+          }
+        ]
+      },
+      {
+        id: "b3_t4",
+        ch: 3,
+        title: "3.4 Kelainan Metabolisme Karbohidrat (DM, Galaktosemia, Laktosa, GSD, Fruktosuria)",
+        facts: [
+          {
+            id: "f3_11",
+            html: "<span class='kw'>Diabetes Melitus & Hipoglikemia</span>: <span class='kw'>DM tipe 1</span> (kerusakan autoimun sel beta pankreas → defisiensi insulin absolut), <span class='kw'>DM tipe 2</span> (resistensi insulin + defisiensi insulin relatif); trias klasik: <span class='kw'>poliuria, polidipsia, polifagia</span>. <span class='kw'>Hipoglikemia (< 70 mg/dL)</span> menimbulkan pusing, tremor, hingga koma akibat defisit ATP otak."
+          },
+          {
+            id: "f3_12",
+            html: "<span class='kw'>Galaktosemia vs Intoleransi Laktosa</span>: <span class='kw'>Galaktosemia</span> disebabkan defisiensi enzim <span class='kw'>GALT</span> sehingga galaktosa menumpuk menjadi <span class='kw'>galaktitol toksik</span> yang merusak hati, mata (katarak), dan otak (terapi: diet bebas galaktosa/laktosa seumur hidup). <span class='kw'>Intoleransi laktosa</span> disebabkan defisiensi enzim <span class='kw'>laktase</span> di brush border usus halus sehingga laktosa difermentasi bakteri usus besar (gejala: diare, kram, kembung)."
+          },
+          {
+            id: "f3_13",
+            html: "<span class='kw'>GSD & Fruktosuria Herediter</span>: <span class='kw'>Glycogen Storage Disease (GSD)</span> (misalnya <span class='kw'>Von Gierke</span> akibat defisiensi <span class='kw'>glukosa-6-fosfatase</span>) menyebabkan glukosa tidak dapat dilepas dari hati, glikogen menumpuk di hati & otot, hipoglikemia berat, dan hepatomegali. <span class='kw'>Fruktosuria herediter</span> akibat defisiensi <span class='kw'>aldolase B</span> membuat fruktosa-1-fosfat menumpuk, menghambat glikogenolisis & glukoneogenesis, serta merusak hati & ginjal."
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       DATA FLASHCARD (30 KARTU)
+    ========================================================================= */
+    const FLASHCARDS_DATA = [
+      { id: "fc1", ch: 1, term: "Glukoneogenesis", def: "Pembentukan glukosa baru dari prekursor non-karbohidrat (asam laktat/siklus Cori, gliserol, asam amino glukogenik seperti alanin) saat asupan glukosa rendah atau cadangan glikogen menipis." },
+      { id: "fc2", ch: 1, term: "Deaminasi", def: "Pelepasan gugus amino dari asam amino (terutama di hati) oleh enzim transaminase dan deaminase yang menghasilkan amonia beracun dan kerangka karbon." },
+      { id: "fc3", ch: 1, term: "Siklus Urea", def: "Proses di hati yang menggabungkan amonia beracun + CO2 menjadi urea (larut air, tidak beracun), masuk ke darah, disaring ginjal, dan dibuang lewat urine." },
+      { id: "fc4", ch: 1, term: "Pool Asam Amino", def: "Cadangan asam amino bebas dalam tubuh dari pencernaan dan pemecahan protein jaringan yang digunakan untuk membuat enzim, insulin, antibodi, kolagen, aktin, miosin, dan hemoglobin." },
+      { id: "fc5", ch: 1, term: "Asam Amino Ketogenik Murni", def: "Leusin dan Lisin — kerangka karbonnya hanya diubah menjadi asetil-KoA atau asetoasetil-KoA (tidak dapat membentuk glukosa)." },
+      { id: "fc6", ch: 1, term: "Asam Amino Glukogenik + Ketogenik", def: "Isoleusin, Fenilalanin, Triptofan, dan Tirosin — kerangka karbonnya dapat membentuk baik glukosa maupun badan keton." },
+      { id: "fc7", ch: 1, term: "Keseimbangan Nitrogen Positif", def: "Kondisi sintesis protein lebih besar daripada katabolisme protein; terjadi pada masa pertumbuhan, penyembuhan luka/sakit, dan reproduksi." },
+      { id: "fc8", ch: 1, term: "Triptofan", def: "Asam amino esensial yang berfungsi sebagai prekursor neurotransmiter serotonin dan hormon melatonin." },
+      { id: "fc9", ch: 1, term: "Glutamin", def: "Asam amino kondisional yang menjadi sumber energi utama bagi sel imun dan sel usus (enterosit)." },
+      { id: "fc10", ch: 1, term: "Peptidase Brush Border", def: "Enzim di permukaan sel usus halus yang memecah oligopeptida serta di/tripeptida menjadi asam amino individu agar dapat diserap masuk ke darah." },
+
+      { id: "fc11", ch: 2, term: "Misel (Micelle)", def: "Gabungan garam empedu dan hasil pencernaan lemak di usus halus yang memfasilitasi lipid masuk ke dalam sel enterosit." },
+      { id: "fc12", ch: 2, term: "Jalur Eksogen Lipoprotein", def: "Lemak makanan diserap usus → dikemas menjadi kilomikron → masuk sirkulasi lewat sistem limfatik → LPL melepas asam lemak ke jaringan → sisa kilomikron diambil hati." },
+      { id: "fc13", ch: 2, term: "Jalur Endogen Lipoprotein", def: "Hati membentuk trigliserida & kolesterol → dikemas dalam VLDL ke jaringan → LPL memecah trigliserida menjadi IDL → IDL menjadi LDL yang kaya kolesterol." },
+      { id: "fc14", ch: 2, term: "Transpor Balik Kolesterol", def: "HDL mengambil kelebihan kolesterol dari jaringan perifer & makrofag → diubah menjadi ester kolesterol di dalam HDL → kembali ke hati → dibuang lewat empedu." },
+      { id: "fc15", ch: 2, term: "Beta-Oksidasi", def: "Pemecahan asam lemak bebas di matriks mitokondria menjadi molekul asetil-KoA yang kemudian dioksidasi menghasilkan ATP." },
+      { id: "fc16", ch: 2, term: "Leptin vs Adiponektin", def: "Leptin mengirim sinyal kenyang ke otak, sedangkan adiponektin meningkatkan oksidasi asam lemak." },
+      { id: "fc17", ch: 2, term: "Lipoprotein Lipase (LPL)", def: "Enzim yang memecah trigliserida pada kilomikron dan VLDL di sirkulasi untuk melepaskan asam lemak bagi energi atau penyimpanan di jaringan." },
+      { id: "fc18", ch: 2, term: "Fosfolipid", def: "Jenis lemak yang menjadi komponen struktural utama penyusun membran sel." },
+      { id: "fc19", ch: 2, term: "Densitas Energi Lemak", def: "Lemak menyediakan energi padat sebesar 9 kkal/gram, menjadi cadangan energi jangka panjang, dan membantu penyerapan vitamin A, D, E, K." },
+      { id: "fc20", ch: 2, term: "Insulin pada Metabolisme Lemak", def: "Meningkat saat kondisi kenyang untuk mendorong lipogenesis (sintesis dan penyimpanan trigliserida) di jaringan adiposa." },
+
+      { id: "fc21", ch: 3, term: "Protein Sparing", def: "Fungsi karbohidrat dalam menyediakan glukosa yang cukup sehingga protein tubuh dihemat dan tidak dipecah sebagai sumber energi." },
+      { id: "fc22", ch: 3, term: "Kompleks I STE", def: "NADH dehidrogenase di membran dalam mitokondria; menerima elektron dari NADH dan memompa 4 H+ ke ruang antarmembran (setara 2,5–3 ATP)." },
+      { id: "fc23", ch: 3, term: "Kompleks II STE", def: "Suksinat dehidrogenase; menerima elektron dari FADH2 dan TIDAK memompa proton H+ (setara 1,5–2 ATP)." },
+      { id: "fc24", ch: 3, term: "Kompleks IV STE", def: "Sitokrom c oksidase; memompa 2 H+ dan mentransfer elektron ke oksigen (O2) sebagai akseptor elektron terakhir." },
+      { id: "fc25", ch: 3, term: "ATP Sintase (Kompleks V)", def: "Enzim yang memanfaatkan aliran balik proton H+ (proton motive force) untuk menyintesis ATP dari ADP + Pi." },
+      { id: "fc26", ch: 3, term: "Kadar Glukosa Normal (PERKENI)", def: "Glukosa darah puasa: 70–99 mg/dL; glukosa darah 2 jam setelah makan (postprandial): < 140 mg/dL." },
+      { id: "fc27", ch: 3, term: "Siklus Cori", def: "Daur ulang asam laktat hasil glikolisis anaerob otot yang dibawa ke hati untuk diubah kembali menjadi glukosa lewat glukoneogenesis." },
+      { id: "fc28", ch: 3, term: "Galaktosemia", def: "Kelainan genetik akibat defisiensi enzim GALT sehingga galaktosa menumpuk menjadi galaktitol toksik yang merusak hati, mata (katarak), dan otak." },
+      { id: "fc29", ch: 3, term: "Intoleransi Laktosa", def: "Defisiensi enzim laktase di brush border usus halus sehingga laktosa tidak tercerna dan difermentasi bakteri usus besar (diare, kram, kembung)." },
+      { id: "fc30", ch: 3, term: "Penyakit Von Gierke (GSD)", def: "Glycogen Storage Disease akibat defisiensi enzim glukosa-6-fosfatase sehingga glikogen menumpuk di hati & otot, menimbulkan hipoglikemia berat dan hepatomegali." }
+    ];
+
+    /* =========================================================================
+       DATA KUIS PILIHAN GANDA: 45 SOAL (15 PER BAB, KETAT DARI MATERI)
+    ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      /* --- BAB 1: 15 SOAL --- */
+      { id: "q1", ch: 1, q: "Berapakah proporsi energi dari protein yang dianjurkan dalam konsumsi sehari-hari?", opts: ["Sekitar 15% energi", "Sekitar 5% energi", "Sekitar 35% energi", "Sekitar 50% energi"], ans: 0, exp: "Proporsi asupan protein yang dianjurkan adalah sekitar 15% dari total energi." },
+      { id: "q2", ch: 1, q: "Saat tubuh mengalami puasa, dua proses utama yang berperan sebagai mekanisme back-up penyedia glukosa darah adalah...", opts: ["Glikolisis dan lipogenesis", "Glukoneogenesis dan glikogenolisis", "Beta-oksidasi dan siklus urea", "Transaminasi dan ketogenesis"], ans: 1, exp: "Glukoneogenesis (pembentukan glukosa baru dari prekursor nonkarbohidrat) dan glikogenolisis penting sebagai back-up glukosa saat puasa." },
+      { id: "q3", ch: 1, q: "Manakah kelompok asam amino esensial yang termasuk rantai cabang (BCAA)?", opts: ["Alanin, glisin, serin", "Isoleusin, leusin, valin", "Arginin, histidin, lisin", "Metionin, sistein, treonin"], ans: 1, exp: "Tiga asam amino esensial bercabang (BCAA) adalah isoleusin, leusin, dan valin." },
+      { id: "q4", ch: 1, q: "Asam amino esensial yang berfungsi sebagai prekursor neurotransmiter serotonin dan hormon melatonin adalah...", opts: ["Tirosin", "Triptofan", "Histidin", "Fenilalanin"], ans: 1, exp: "Triptofan adalah asam amino esensial yang menjadi prekursor serotonin dan melatonin." },
+      { id: "q5", ch: 1, q: "Asam amino kondisional yang berperan sebagai sumber energi utama bagi sel imun dan sel usus adalah...", opts: ["Glutamin", "Prolin", "Glisin", "Asparagin"], ans: 0, exp: "Glutamin merupakan asam amino kondisional (esensial saat sakit/stres) yang menjadi sumber energi sel imun dan sel usus." },
+      { id: "q6", ch: 1, q: "Apa peran HCl di lambung dalam proses pencernaan protein?", opts: ["Menghidrolisis dipeptida menjadi asam amino bebas", "Mendenaturasi protein dan mengaktifkan pepsin", "Mengemulsi protein agar larut dalam misel", "Mengubah amonia menjadi urea"], ans: 1, exp: "Di lambung, HCl mendenaturasi struktur protein dan mengaktifkan pepsin untuk memecah protein menjadi polipeptida." },
+      { id: "q7", ch: 1, q: "Enzim pencerna protein yang disekresikan pankreas ke dalam usus halus adalah...", opts: ["Pepsin, renin, dan amilase", "Tripsin, kimotripsin, dan elastase", "Laktase, sukrase, dan maltase", "Transaminase, deaminase, dan urease"], ans: 1, exp: "Pankreas mengeluarkan tripsin, kimotripsin, dan elastase di usus halus untuk memecah polipeptida menjadi oligopeptida dan di/tripeptida." },
+      { id: "q8", ch: 1, q: "Enzim yang memecah oligopeptida serta di/tripeptida menjadi asam amino individu sebelum diserap masuk ke darah adalah...", opts: ["Peptidase di permukaan sel usus", "Lipase pankreas", "Pepsin lambung", "Aldolase B"], ans: 0, exp: "Peptidase di permukaan sel usus memecah oligopeptida dan di/tripeptida menjadi asam amino individu agar dapat diserap masuk ke darah." },
+      { id: "q9", ch: 1, q: "Pelepasan gugus amino dari asam amino terutama di hati menghasilkan...", opts: ["Glukosa dan garam empedu", "Amonia beracun dan kerangka karbon", "Kilomikron dan ester kolesterol", "Asam laktat dan badan keton"], ans: 1, exp: "Deaminasi oleh enzim transaminase dan deaminase di hati melepaskan gugus amino menjadi amonia beracun dan kerangka karbon." },
+      { id: "q10", ch: 1, q: "Bagaimana cara tubuh membuang sisa nitrogen dari katabolisme asam amino dengan aman?", opts: ["Amonia langsung diekskresikan lewat empedu", "Amonia + CO2 di hati diubah menjadi urea melalui siklus urea lalu disaring ginjal ke urine", "Amonia disimpan di jaringan adiposa", "Amonia diubah menjadi glikogen otot"], ans: 1, exp: "Dalam siklus urea di hati, amonia + CO2 diubah menjadi urea yang larut air dan tidak beracun, masuk darah, disaring ginjal, dan dibuang lewat urine." },
+      { id: "q11", ch: 1, q: "Keseimbangan nitrogen negatif terjadi ketika...", opts: ["Sintesis protein lebih besar dari katabolisme (masa pertumbuhan)", "Sintesis protein sama dengan katabolisme (dewasa sehat)", "Sintesis protein lebih kecil dari katabolisme (kelaparan atau sakit)", "Asupan protein tepat 15% dari total energi"], ans: 2, exp: "Keseimbangan nitrogen negatif terjadi saat sintesis < katabolisme, misalnya pada kondisi kelaparan atau sakit." },
+      { id: "q12", ch: 1, q: "Kerangka karbon dari 20 asam amino disalurkan menjadi berapa jenis molekul perantara metabolik?", opts: ["3 molekul", "5 molekul", "7 molekul", "10 molekul"], ans: 2, exp: "Kerangka karbon 20 asam amino disalurkan menjadi 7 molekul: asetil-KoA, asetoasetil-KoA, piruvat, alfa-ketoglutarat, suksinil-KoA, fumarat, dan oksaloasetat." },
+      { id: "q13", ch: 1, q: "Pasangan asam amino yang bersifat ketogenik murni (hanya menjadi asetil-KoA atau asetoasetil-KoA) adalah...", opts: ["Leusin dan lisin", "Alanin dan glutamin", "Valin dan metionin", "Aspartat dan asparagin"], ans: 0, exp: "Hanya leusin dan lisin yang bersifat ketogenik murni." },
+      { id: "q14", ch: 1, q: "Kelompok asam amino yang memiliki sifat ganda (glukogenik sekaligus ketogenik) adalah...", opts: ["Alanin, glisin, serin, prolin", "Isoleusin, fenilalanin, triptofan, tirosin", "Glutamat, glutamin, arginin, histidin", "Leusin, lisin, valin, metionin"], ans: 1, exp: "Keempat asam amino glukogenik + ketogenik adalah isoleusin, fenilalanin, triptofan, dan tirosin." },
+      { id: "q15", ch: 1, q: "Dalam biosintesis asam amino non-esensial di hati, tirosin disintesis secara langsung dari prekursor...", opts: ["Metionin", "Fenilalanin", "Piruvat", "Oksaloasetat"], ans: 1, exp: "Di hati, tirosin disintesis dari asam amino esensial fenilalanin." },
+
+      /* --- BAB 2: 15 SOAL --- */
+      { id: "q16", ch: 2, q: "Berapakah nilai densitas energi yang dihasilkan oleh 1 gram lemak?", opts: ["4 kkal/gram", "7 kkal/gram", "9 kkal/gram", "12 kkal/gram"], ans: 2, exp: "Lemak merupakan sumber energi padat yang menghasilkan 9 kkal/gram." },
+      { id: "q17", ch: 2, q: "Selain sebagai sumber energi padat dan cadangan jangka panjang, lemak berperan penting dalam penyerapan vitamin...", opts: ["Vitamin B1, B6, B12, C", "Vitamin A, D, E, K", "Vitamin B kompleks dan asam folat", "Vitamin C dan zat besi"], ans: 1, exp: "Lemak membantu penyerapan vitamin larut lemak yaitu vitamin A, D, E, dan K." },
+      { id: "q18", ch: 2, q: "Jenis lemak yang berfungsi sebagai prekursor hormon steroid dan garam empedu adalah...", opts: ["Trigliserida", "Kolesterol", "Fosfolipid", "Kilomikron"], ans: 1, exp: "Kolesterol berperan sebagai prekursor hormon dan garam empedu, sedangkan fosfolipid menyusun membran sel dan trigliserida sebagai cadangan energi." },
+      { id: "q19", ch: 2, q: "Fungsi garam empedu di usus halus dalam pencernaan lemak adalah...", opts: ["Menghidrolisis ikatan ester trigliserida secara langsung", "Mengemulsi lemak dan membentuk misel bersama hasil cerna", "Mengubah VLDL menjadi LDL", "Mengaktifkan pepsinogen"], ans: 1, exp: "Garam empedu mengemulsi lemak di usus halus agar lipase pankreas dapat menghidrolisis trigliserida, lalu membentuk misel untuk penyerapan." },
+      { id: "q20", ch: 2, q: "Struktur yang terbentuk dari gabungan garam empedu dan hasil pencernaan lipid sehingga lipid dapat masuk ke sel enterosit adalah...", opts: ["Kilomikron", "Misel", "Krista", "Sitosol"], ans: 1, exp: "Garam empedu + hasil cerna membentuk misel sehingga lipid dapat masuk ke dalam sel enterosit usus." },
+      { id: "q21", ch: 2, q: "Lipoprotein yang mengangkut lemak makanan dari usus menuju sirkulasi melalui sistem limfatik adalah...", opts: ["HDL", "LDL", "Kilomikron", "IDL"], ans: 2, exp: "Pada jalur eksogen, lemak makanan diserap usus, dikemas menjadi kilomikron, dan masuk sirkulasi lewat sistem limfatik." },
+      { id: "q22", ch: 2, q: "Enzim yang memecah trigliserida pada kilomikron dan VLDL di sirkulasi untuk melepaskan asam lemak ke jaringan adalah...", opts: ["Lipoprotein lipase (LPL)", "Lipase lambung", "Glukosa-6-fosfatase", "Aldolase B"], ans: 0, exp: "Lipoprotein lipase (LPL) melepas asam lemak dari kilomikron dan VLDL untuk energi atau penyimpanan di jaringan." },
+      { id: "q23", ch: 2, q: "Urutan perubahan lipoprotein pada jalur endogen yang dimulai dari hati adalah...", opts: ["Kilomikron → HDL → LDL", "VLDL → IDL → LDL", "LDL → IDL → VLDL", "HDL → VLDL → Kilomikron"], ans: 1, exp: "Pada jalur endogen: hati membentuk VLDL → LPL memecah trigliserida menjadi IDL → IDL berubah menjadi LDL yang kaya kolesterol." },
+      { id: "q24", ch: 2, q: "Mengapa kadar LDL yang berlebihan berisiko bagi kesehatan kardiovaskular?", opts: ["Karena LDL mengangkut trigliserida ke empedu", "Karena LDL membawa kolesterol ke jaringan dan bila berlebih menumpuk di dinding arteri", "Karena LDL menghambat penyerapan vitamin A, D, E, K", "Karena LDL memicu hipoglikemia berat"], ans: 1, exp: "LDL membawa kolesterol ke jaringan; bila kadarnya berlebih dapat menumpuk di dinding arteri (aterosklerosis)." },
+      { id: "q25", ch: 2, q: "Mekanisme transpor balik kolesterol (reverse cholesterol transport) dilakukan oleh...", opts: ["HDL yang mengambil kolesterol dari jaringan perifer & makrofag menuju hati untuk dibuang lewat empedu", "Kilomikron yang membawa kolesterol dari usus ke jaringan adiposa", "VLDL yang mengubah kolesterol menjadi glikogen", "IDL yang membuang kolesterol lewat urine"], ans: 0, exp: "HDL mengambil kelebihan kolesterol dari jaringan perifer & makrofag → menjadi ester kolesterol dalam HDL → dibawa ke hati → dikeluarkan lewat empedu." },
+      { id: "q26", ch: 2, q: "Di bagian sel manakah proses beta-oksidasi asam lemak menjadi asetil-KoA berlangsung?", opts: ["Sitosol", "Matriks mitokondria", "Ruang antarmembran mitokondria", "Brush border usus halus"], ans: 1, exp: "Trigliserida di jaringan adiposa dipecah menjadi asam lemak bebas + gliserol, lalu mengalami beta-oksidasi di matriks mitokondria menjadi asetil-KoA." },
+      { id: "q27", ch: 2, q: "Hormon yang meningkat saat kondisi kenyang untuk memicu lipogenesis (penyimpanan lemak) di jaringan adiposa adalah...", opts: ["Glukagon", "Adrenalin", "Insulin", "Kortisol"], ans: 2, exp: "Saat kenyang, insulin naik dan mendorong lipogenesis/penyimpanan lemak di jaringan adiposa." },
+      { id: "q28", ch: 2, q: "Kelompok hormon yang meningkat saat kondisi puasa untuk merangsang lipolisis adalah...", opts: ["Insulin dan leptin", "Glukagon, adrenalin, dan kortisol", "Insulin dan adiponektin", "Melatonin dan serotonin"], ans: 1, exp: "Saat puasa, glukagon, adrenalin, dan kortisol naik untuk merangsang lipolisis." },
+      { id: "q29", ch: 2, q: "Perbedaan peran leptin dan adiponektin dalam metabolisme lemak adalah...", opts: ["Leptin memberi sinyal kenyang ke otak; adiponektin meningkatkan oksidasi lemak", "Leptin memecah trigliserida di usus; adiponektin membentuk misel", "Leptin memicu lipogenesis; adiponektin menghambat siklus Krebs", "Leptin disekresi pankreas; adiponektin disekresi lambung"], ans: 0, exp: "Leptin mengirim sinyal kenyang ke otak, sedangkan adiponektin merangsang oksidasi lemak." },
+      { id: "q30", ch: 2, q: "Durasi aktivitas fisik aerobik minimal per minggu yang dianjurkan untuk mencegah gangguan metabolisme lemak adalah...", opts: ["30 menit/minggu", "60 menit/minggu", "150 menit/minggu", "400 menit/minggu"], ans: 2, exp: "Pencegahan gangguan metabolisme lemak meliputi gizi seimbang, lemak sehat, dan olahraga minimal 150 menit/minggu." },
+
+      /* --- BAB 3: 15 SOAL --- */
+      { id: "q31", ch: 3, q: "Mengapa otak dan eritrosit sangat bergantung pada pasokan glukosa?", opts: ["Karena keduanya tidak memiliki enzim glikolisis", "Karena keduanya tidak dapat mengoksidasi lemak secara efisien", "Karena glukosa menghasilkan 9 kkal/gram di otak", "Karena otak menyimpan cadangan glikogen terbesar di tubuh"], ans: 1, exp: "Otak dan eritrosit sangat bergantung pada glukosa karena tidak dapat mengoksidasi lemak secara efisien." },
+      { id: "q32", ch: 3, q: "Tahap pertama respirasi aerob yang berlangsung di sitosol dan menghasilkan 2 piruvat, 2 ATP, serta 2 NADH adalah...", opts: ["Glikolisis", "Dekarboksilasi oksidatif", "Siklus Krebs", "Fosforilasi oksidatif"], ans: 0, exp: "Glikolisis berlangsung di sitosol dan memecah 1 glukosa menjadi 2 piruvat, 2 ATP, dan 2 NADH." },
+      { id: "q33", ch: 3, q: "Berapakah jumlah NADH dan FADH2 yang dihasilkan dari Siklus Krebs di matriks mitokondria per 1 molekul glukosa?", opts: ["2 NADH dan 2 FADH2", "6 NADH dan 2 FADH2", "4 NADH dan 4 FADH2", "10 NADH dan 2 FADH2"], ans: 1, exp: "Siklus Krebs di matriks mitokondria menghasilkan ATP, 6 NADH, dan 2 FADH2 per glukosa." },
+      { id: "q34", ch: 3, q: "Perbedaan titik masuk elektron dari NADH dan FADH2 pada Sistem Transpor Elektron (STE) adalah...", opts: ["NADH masuk Kompleks I (~2,5–3 ATP); FADH2 masuk Kompleks II (~1,5–2 ATP)", "NADH masuk Kompleks II; FADH2 masuk Kompleks I", "Keduanya masuk melalui Kompleks IV", "NADH masuk Kompleks III; FADH2 masuk ATP sintase"], ans: 0, exp: "NADH memberikan elektron ke Kompleks I (setara ~2,5–3 ATP), sedangkan FADH2 memberikan elektron ke Kompleks II (setara ~1,5–2 ATP)." },
+      { id: "q35", ch: 3, q: "Manakah kompleks pada Sistem Transpor Elektron yang TIDAK memompa proton (H+) ke ruang antarmembran?", opts: ["Kompleks I (NADH dehidrogenase)", "Kompleks II (suksinat dehidrogenase)", "Kompleks III (sitokrom bc1)", "Kompleks IV (sitokrom c oksidase)"], ans: 1, exp: "Kompleks II (suksinat dehidrogenase) tidak memompa H+, sedangkan Kompleks I (4 H+), III (4 H+), dan IV (2 H+) memompa H+." },
+      { id: "q36", ch: 3, q: "Molekul apakah yang bertindak sebagai akseptor elektron terakhir pada Kompleks IV (sitokrom c oksidase)?", opts: ["CO2", "O2 (Oksigen)", "NAD+", "Piruvat"], ans: 1, exp: "Kompleks IV (sitokrom c oksidase) memompa 2 H+ dan mentransfer elektron ke O2 sebagai akseptor elektron terakhir." },
+      { id: "q37", ch: 3, q: "Perbandingan total produksi ATP dari 1 molekul glukosa secara aerob vs anaerob adalah...", opts: ["Aerob 30–32 ATP; Anaerob 2 ATP", "Aerob 15 ATP; Anaerob 8 ATP", "Aerob 38 ATP; Anaerob 12 ATP", "Aerob 20 ATP; Anaerob 4 ATP"], ans: 0, exp: "Respirasi aerob menghasilkan total 30–32 ATP per glukosa, sedangkan anaerob (glikolisis saja) menghasilkan 2 ATP." },
+      { id: "q38", ch: 3, q: "Menurut kriteria PERKENI, kadar glukosa darah normal saat puasa dan 2 jam setelah makan berturut-turut adalah...", opts: ["Puasa 70–99 mg/dL dan 2 jam setelah makan < 140 mg/dL", "Puasa < 70 mg/dL dan 2 jam setelah makan < 200 mg/dL", "Puasa 100–125 mg/dL dan 2 jam setelah makan < 180 mg/dL", "Puasa 50–80 mg/dL dan 2 jam setelah makan < 110 mg/dL"], ans: 0, exp: "Kadar glukosa darah normal (PERKENI): puasa 70–99 mg/dL dan 2 jam setelah makan < 140 mg/dL." },
+      { id: "q39", ch: 3, q: "Manakah pernyataan yang tepat mengenai hormon insulin dan glukagon?", opts: ["Insulin disekresi sel alfa pankreas untuk memecah glikogen; glukagon oleh sel beta", "Insulin disekresi sel beta pankreas saat gula tinggi (memicu glikogenesis); glukagon oleh sel alfa saat gula turun (memicu glikogenolisis)", "Keduanya disekresi sel beta pankreas saat hipoglikemia", "Insulin bekerja hanya di usus halus; glukagon di jaringan adiposa"], ans: 1, exp: "Insulin (sel beta pankreas) naik saat gula tinggi mendorong penyerapan glukosa dan glikogenesis; glukagon (sel alfa pankreas) naik saat gula turun memecah glikogen hati (glikogenolisis)." },
+      { id: "q40", ch: 3, q: "Tiga substrat utama yang digunakan tubuh dalam proses glukoneogenesis saat glikogen menipis adalah...", opts: ["Asam laktat (siklus Cori), gliserol, dan asam amino glukogenik (mis. alanin)", "Leusin, lisin, dan kolesterol", "Galaktosa, fruktosa, dan selulosa", "Kilomikron, VLDL, dan asam lemak jenuh"], ans: 0, exp: "Bahan baku glukoneogenesis adalah asam laktat (siklus Cori), gliserol (dari lipolisis), dan asam amino glukogenik seperti alanin." },
+      { id: "q41", ch: 3, q: "Aktivitas fisik membantu menurunkan kadar glukosa darah melalui jalur non-insulin dengan merangsang translokasi transporter...", opts: ["GLUT4", "GALT", "LPL", "Kompleks II"], ans: 0, exp: "Aktivitas fisik merupakan faktor eksternal yang meningkatkan ambilan glukosa ke otot melalui transporter GLUT4." },
+      { id: "q42", ch: 3, q: "Perbedaan patofisiologi utama antara Diabetes Melitus (DM) tipe 1 dan DM tipe 2 adalah...", opts: ["DM tipe 1 akibat resistensi insulin; DM tipe 2 akibat autoimun sel beta", "DM tipe 1 akibat kerusakan autoimun sel beta (defisiensi insulin absolut); DM tipe 2 akibat resistensi insulin + defisiensi relatif", "DM tipe 1 hanya terjadi pada lansia; DM tipe 2 hanya pada bayi", "DM tipe 1 ditandai hipoglikemia permanen; DM tipe 2 tanpa trias gejala"], ans: 1, exp: "DM tipe 1 terjadi akibat kerusakan autoimun sel beta pankreas (defisiensi insulin absolut), sedangkan DM tipe 2 akibat resistensi insulin disertai defisiensi insulin relatif." },
+      { id: "q43", ch: 3, q: "Mengapa pasien galaktosemia wajib menjalani diet bebas galaktosa dan laktosa seumur hidup?", opts: ["Karena defisiensi enzim GALT menyebabkan galaktosa menumpuk menjadi galaktitol toksik yang merusak hati, mata (katarak), dan otak", "Karena galaktosa difermentasi bakteri usus besar menyebabkan kembung ringan", "Karena enzim laktase di lambung bekerja terlalu cepat", "Karena galaktosa menghambat penyerapan vitamin K"], ans: 0, exp: "Galaktosemia disebabkan defisiensi enzim GALT sehingga galaktosa menumpuk menjadi galaktitol toksik yang merusak hati, mata (katarak), dan otak." },
+      { id: "q44", ch: 3, q: "Mekanisme terjadinya gejala diare, kram, dan kembung pada intoleransi laktosa adalah...", opts: ["Defisiensi enzim laktase di brush border usus halus sehingga laktosa difermentasi bakteri usus besar", "Defisiensi enzim GALT di hati sehingga terbentuk galaktitol", "Defisiensi glukosa-6-fosfatase sehingga glikogen menumpuk", "Defisiensi aldolase B di ginjal"], ans: 0, exp: "Intoleransi laktosa disebabkan defisiensi laktase di brush border usus halus, sehingga laktosa masuk usus besar dan difermentasi bakteri." },
+      { id: "q45", ch: 3, q: "Defisiensi enzim glukosa-6-fosfatase pada GSD (penyakit Von Gierke) serta defisiensi aldolase B pada fruktosuria herediter masing-masing berdampak pada...", opts: ["Von Gierke: penumpukan glikogen di hati/otot, hipoglikemia berat & hepatomegali; Fruktosuria herediter: penumpukan fruktosa-1-fosfat yang menghambat glikogenolisis & glukoneogenesis", "Keduanya menyebabkan kadar insulin sangat tinggi di darah", "Keduanya diatasi dengan meningkatkan konsumsi gula sederhana", "Von Gierke menyerang usus besar; fruktosuria menyerang retina mata"], ans: 0, exp: "GSD Von Gierke (defisiensi glukosa-6-fosfatase) menyebabkan penumpukan glikogen, hipoglikemia berat, & hepatomegali; Fruktosuria herediter (defisiensi aldolase B) menumpuk fruktosa-1-fosfat yang menghambat glikogenolisis & glukoneogenesis serta merusak hati & ginjal." }
+    ];
+
+    /* =========================================================================
+       DATA 15 SOAL URAIAN ANALITIS + KERANGKA JAWABAN
+    ========================================================================= */
+    const ESSAY_QUESTIONS = [
+      {
+        id: "e1", ch: 1,
+        q: "Jelaskan tahapan pencernaan protein secara berurutan mulai dari mulut, lambung, hingga penyerapan di usus halus beserta enzim-enzim yang terlibat!",
+        key: [
+          "Mulut: hanya terjadi pencernaan mekanis (pengunyahan), belum ada enzim pemecah protein.",
+          "Lambung: HCl mendenaturasi protein dan mengaktifkan pepsin; pepsin memecah protein menjadi polipeptida.",
+          "Usus halus (lumen): pankreas mengeluarkan tripsin, kimotripsin, dan elastase yang memecah polipeptida menjadi oligopeptida serta di/tripeptida.",
+          "Permukaan sel usus: enzim peptidase memecah oligopeptida & di/tripeptida menjadi asam amino individu untuk diserap masuk ke aliran darah."
+        ]
+      },
+      {
+        id: "e2", ch: 1,
+        q: "Jelaskan nasib kerangka karbon asam amino setelah mengalami proses deaminasi di hati, dan sebutkan 7 molekul perantara yang terbentuk!",
+        key: [
+          "Deaminasi di hati (oleh enzim transaminase & deaminase) memisahkan gugus amino (menjadi amonia → siklus urea) dari kerangka karbon.",
+          "Kerangka karbon dapat dioksidasi menjadi energi (ATP), diubah menjadi glukosa (glukoneogenesis), atau diubah menjadi lemak (lipogenesis).",
+          "Tujuh molekul perantara kerangka karbon: (1) asetil-KoA, (2) asetoasetil-KoA, (3) piruvat, (4) alfa-ketoglutarat, (5) suksinil-KoA, (6) fumarat, dan (7) oksaloasetat."
+        ]
+      },
+      {
+        id: "e3", ch: 1,
+        q: "Bandingkan asam amino glukogenik, ketogenik murni, dan kombinasi keduanya beserta contoh spesifik masing-masing!",
+        key: [
+          "Ketogenik murni: hanya diubah menjadi asetil-KoA atau asetoasetil-KoA (tidak dapat menjadi glukosa). Contoh: leusin dan lisin.",
+          "Glukogenik + ketogenik: kerangka karbonnya dapat membentuk glukosa maupun badan keton. Contoh: isoleusin, fenilalanin, triptofan, dan tirosin.",
+          "Glukogenik (14 asam amino sisanya): masuk melalui piruvat atau zat antara siklus Krebs (alfa-ketoglutarat, suksinil-KoA, fumarat, oksaloasetat) untuk glukoneogenesis. Contoh: alanin, glutamat, aspartat, valin, dll."
+        ]
+      },
+      {
+        id: "e4", ch: 1,
+        q: "Mengapa amonia hasil deaminasi harus segera diubah melalui siklus urea di hati? Jelaskan alur pembuangannya hingga keluar tubuh!",
+        key: [
+          "Amonia bersifat sangat beracun bagi sel tubuh (terutama sistem saraf) sehingga tidak boleh menumpuk di darah.",
+          "Di hati, amonia bereaksi dengan CO2 melalui siklus urea membentuk urea yang bersifat larut air dan tidak beracun.",
+          "Urea dilepas masuk ke aliran darah → disaring oleh ginjal → diekskresikan keluar tubuh melalui urine."
+        ]
+      },
+      {
+        id: "e5", ch: 1,
+        q: "Jelaskan perbedaan kondisi keseimbangan nitrogen positif, seimbang, dan negatif beserta contoh keadaan fisiologis/klinisnya!",
+        key: [
+          "Keseimbangan nitrogen positif: sintesis protein > katabolisme protein (tubuh menahan nitrogen untuk membangun jaringan). Terjadi pada pertumbuhan, penyembuhan, dan reproduksi.",
+          "Keseimbangan nitrogen seimbang: laju sintesis protein = laju katabolisme protein. Terjadi pada orang dewasa sehat.",
+          "Keseimbangan nitrogen negatif: sintesis protein < katabolisme protein (kehilangan jaringan tubuh). Terjadi pada kondisi kelaparan atau sakit berat."
+        ]
+      },
+      {
+        id: "e6", ch: 2,
+        q: "Bandingkan secara sistematis jalur eksogen dan jalur endogen dalam transpor lipoprotein tubuh!",
+        key: [
+          "Jalur Eksogen (lemak dari makanan): lemak diserap usus → dikemas dalam kilomikron → masuk sirkulasi lewat sistem limfatik → enzim LPL melepas asam lemak ke jaringan untuk energi/penyimpanan → sisa kilomikron diambil hati.",
+          "Jalur Endogen (lemak disintesis hati): hati membentuk trigliserida & kolesterol → dilepas sebagai VLDL ke jaringan → enzim LPL memecah trigliserida sehingga VLDL berubah menjadi IDL → IDL berubah menjadi LDL yang kaya kolesterol."
+        ]
+      },
+      {
+        id: "e7", ch: 2,
+        q: "Jelaskan mekanisme transpor balik kolesterol (reverse cholesterol transport) oleh HDL dan mengapa jalur ini bersifat protektif terhadap aterosklerosis!",
+        key: [
+          "HDL mengambil kelebihan kolesterol dari jaringan perifer dan makrofag (termasuk di dinding pembuluh darah).",
+          "Kolesterol diubah menjadi ester kolesterol di dalam partikel HDL.",
+          "HDL membawa ester kolesterol kembali ke hati untuk kemudian dikeluarkan lewat empedu, sehingga mencegah penumpukan kolesterol LDL di dinding arteri."
+        ]
+      },
+      {
+        id: "e8", ch: 2,
+        q: "Uraikan proses pencernaan dan penyerapan trigliserida mulai dari mulut hingga masuk ke sel enterosit!",
+        key: [
+          "Mulut: pencernaan mekanis.",
+          "Lambung: enzim lipase lambung memecah sebagian trigliserida.",
+          "Usus halus: garam empedu mengemulsi lemak menjadi butiran halus, lalu lipase pankreas menghidrolisis trigliserida.",
+          "Penyerapan: garam empedu bersama hasil cerna membentuk misel sehingga lipid dapat menembus masuk ke sel enterosit, kemudian dikemas ulang menjadi lipoprotein."
+        ]
+      },
+      {
+        id: "e9", ch: 2,
+        q: "Jelaskan perubahan regulasi hormon metabolisme lemak pada kondisi kenyang dibandingkan kondisi puasa!",
+        key: [
+          "Kondisi kenyang: hormon insulin meningkat → merangsang lipogenesis dan penyimpanan trigliserida di jaringan adiposa.",
+          "Kondisi puasa: hormon glukagon, adrenalin, dan kortisol meningkat → memicu lipolisis (pemecahan trigliserida di jaringan adiposa menjadi asam lemak bebas + gliserol untuk beta-oksidasi di matriks mitokondria).",
+          "Hormon pendukung lain: hormon pertumbuhan memobilisasi lemak, leptin memberi sinyal kenyang ke otak, dan adiponektin merangsang oksidasi lemak."
+        ]
+      },
+      {
+        id: "e10", ch: 2,
+        q: "Sebutkan gangguan metabolisme lemak, dampaknya terhadap kesehatan, serta 5 langkah pencegahannya!",
+        key: [
+          "Gangguan: dislipidemia, aterosklerosis, obesitas, resistensi insulin, fatty liver, dan malabsorpsi lemak.",
+          "Dampak: penyakit kardiovaskular, DM tipe 2, perlemakan hati, dan hipertensi.",
+          "Pencegahan: menerapkan gizi seimbang, membatasi lemak jenuh/trans/gula, memilih lemak sehat (ikan, alpukat, kacang, minyak zaitun), olahraga minimal 150 menit/minggu, menjaga berat badan ideal, dan cek profil lipid berkala."
+        ]
+      },
+      {
+        id: "e11", ch: 3,
+        q: "Jelaskan mengapa hormon glukagon dan insulin bersifat antagonis dalam menjaga homeostasis glukosa darah (sertakan sel penghasil dan jalur biokimia yang dipicu)!",
+        key: [
+          "Insulin disekresi oleh sel beta pankreas saat kadar glukosa darah tinggi (setelah makan); bekerja menurunkan glukosa darah dengan mendorong penyerapan glukosa ke sel dan sintesis glikogen (glikogenesis).",
+          "Glukagon disekresi oleh sel alfa pankreas saat kadar glukosa darah turun (puasa); bekerja menaikkan glukosa darah dengan merangsang pemecahan glikogen hati (glikogenolisis).",
+          "Keduanya menjaga kadar glukosa darah tetap dalam rentang normal PERKENI (puasa 70–99 mg/dL; 2 jam setelah makan < 140 mg/dL)."
+        ]
+      },
+      {
+        id: "e12", ch: 3,
+        q: "Jelaskan mekanisme kerja Rantai Transpor Elektron (STE) Kompleks I–IV hingga pembentukan ATP oleh ATP sintase (Kompleks V)!",
+        key: [
+          "Berlangsung di membran dalam mitokondria (krista memperluas permukaan).",
+          "Kompleks I (NADH dehidrogenase) menerima elektron dari NADH & memompa 4 H+; Kompleks II (suksinat dehidrogenase) menerima elektron dari FADH2 & tidak memompa H+; Kompleks III (sitokrom bc1) memompa 4 H+; Kompleks IV (sitokrom c oksidase) memompa 2 H+ dan mentransfer elektron ke O2 sebagai akseptor terakhir.",
+          "Pompa H+ membentuk gradien elektrokimia proton (proton motive force) di ruang antarmembran; aliran balik H+ melewati ATP sintase (Kompleks V) menyatukan ADP + Pi menjadi ATP."
+        ]
+      },
+      {
+        id: "e13", ch: 3,
+        q: "Bandingkan hasil energi (ATP) serta perbedaan titik masuk elektron antara NADH dan FADH2 dalam fosforilasi oksidatif!",
+        key: [
+          "NADH menyumbangkan elektron ke Kompleks I sehingga melewati 3 titik pompa proton (Kompleks I, III, IV), menghasilkan energi setara sekitar 2,5–3 ATP.",
+          "FADH2 menyumbangkan elektron ke Kompleks II yang tidak memompa proton (hanya melewati pompa Kompleks III dan IV), sehingga menghasilkan energi lebih kecil yaitu setara sekitar 1,5–2 ATP.",
+          "Secara keseluruhan, 1 glukosa aerob menghasilkan 30–32 ATP, jauh lebih besar dibanding anaerob (2 ATP)."
+        ]
+      },
+      {
+        id: "e14", ch: 3,
+        q: "Bandingkan kelainan galaktosemia dengan intoleransi laktosa dari segi penyebab enzimatis, mekanisme patologi, gejala/komplikasi, dan tata laksana gizinya!",
+        key: [
+          "Galaktosemia: defisiensi enzim GALT → galaktosa menumpuk dan diubah menjadi galaktitol toksik → merusak hati, mata (katarak), dan otak → wajib diet bebas galaktosa/laktosa seumur hidup.",
+          "Intoleransi laktosa: defisiensi enzim laktase di brush border usus halus → laktosa tidak tercerna masuk ke usus besar dan difermentasi bakteri → gejala gastrointestinal lokal berupa diare, kram perut, dan kembung."
+        ]
+      },
+      {
+        id: "e15", ch: 3,
+        q: "Jelaskan mekanisme dan dampak klinis dari Glycogen Storage Disease (penyakit Von Gierke) dan Fruktosuria herediter!",
+        key: [
+          "GSD (Von Gierke): disebabkan defisiensi enzim glukosa-6-fosfatase → hati tidak dapat melepas glukosa bebas ke darah → glikogen menumpuk di hati dan otot, memicu hipoglikemia berat dan pembesaran hati (hepatomegali).",
+          "Fruktosuria herediter: disebabkan defisiensi enzim aldolase B → fruktosa-1-fosfat menumpuk di sel → menghambat glikogenolisis dan glukoneogenesis serta menyebabkan kerusakan hati dan ginjal."
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       DATA LATIHAN URUTKAN (3 TANTANGAN)
+    ========================================================================= */
+    const SORT_CHALLENGES = [
+      {
+        id: "s1",
+        tag: "Bab 3 • Karbohidrat & STE",
+        title: "Urutkan 4 Tahap Oksidasi Glukosa (Respirasi Aerob)",
+        explanation: "Urutan benar: (1) Glikolisis di sitosol menghasilkan 2 piruvat, 2 ATP, 2 NADH → (2) Dekarboksilasi oksidatif di matriks mitokondria mengubah piruvat menjadi asetil-KoA + 2 NADH → (3) Siklus Krebs di matriks menghasilkan ATP, 6 NADH, 2 FADH2 → (4) Rantai transpor elektron di membran dalam mitokondria menghasilkan porsi ATP terbesar (total 30–32 ATP).",
+        items: [
+          "Glikolisis di sitosol (glukosa → 2 piruvat, 2 ATP, 2 NADH)",
+          "Dekarboksilasi oksidatif di matriks mitokondria (piruvat → asetil-KoA + 2 NADH)",
+          "Siklus Krebs di matriks mitokondria (menghasilkan ATP, 6 NADH, 2 FADH2)",
+          "Sistem Transpor Elektron di membran dalam mitokondria (porsi ATP terbesar)"
+        ]
+      },
+      {
+        id: "s2",
+        tag: "Bab 2 • Metabolisme Lemak",
+        title: "Urutkan Tahapan Pencernaan & Penyerapan Lemak (Jalur Eksogen)",
+        explanation: "Urutan benar: Pencernaan mekanis di mulut → lipase lambung memecah sebagian trigliserida → garam empedu mengemulsi & lipase pankreas menghidrolisis trigliserida di usus halus → pembentukan misel untuk masuk ke sel enterosit → pengemasan menjadi kilomikron yang masuk sirkulasi lewat sistem limfatik → LPL melepas asam lemak dan sisa kilomikron diambil hati.",
+        items: [
+          "Pencernaan mekanis di mulut dilanjutkan pemecahan sebagian trigliserida oleh lipase lambung",
+          "Emulsifikasi lemak oleh garam empedu dan hidrolisis trigliserida oleh lipase pankreas di usus halus",
+          "Pembentukan misel dari garam empedu + hasil cerna agar lipid masuk ke dalam sel enterosit",
+          "Pengemasan lipid menjadi kilomikron di enterosit lalu masuk sirkulasi melalui sistem limfatik",
+          "Enzim LPL melepas asam lemak ke jaringan dan sisa kilomikron diambil oleh hati"
+        ]
+      },
+      {
+        id: "s3",
+        tag: "Bab 1 • Metabolisme Protein",
+        title: "Urutkan Tahapan Katabolisme Gugus Amino hingga Pembuangan Urea",
+        explanation: "Urutan benar: Pelepasan gugus amino melalui deaminasi di hati (enzim transaminase & deaminase) menghasilkan amonia beracun + kerangka karbon → amonia + CO2 di hati masuk ke siklus urea membentuk urea yang larut air dan tidak beracun → urea masuk ke sirkulasi darah → urea disaring oleh ginjal dan dibuang lewat urine.",
+        items: [
+          "Deaminasi di hati (enzim transaminase & deaminase) melepaskan gugus amino menjadi amonia beracun + kerangka karbon",
+          "Amonia + CO2 di hati masuk ke siklus urea diubah menjadi urea (larut air, tidak beracun)",
+          "Urea dilepaskan dari hati masuk ke dalam sirkulasi darah",
+          "Urea disaring oleh ginjal dan diekskresikan keluar tubuh lewat urine"
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       DATA TABEL CEPAT (6 TABEL RINGKAS CONTEKAN 1 HALAMAN)
+    ========================================================================= */
+    const CHEAT_TABLES = [
+      {
+        title: "1. Perbandingan NADH vs FADH2 pada Sistem Transpor Elektron",
+        badge: "Bab 3 • STE",
+        badgeClass: "badge-ch3",
+        headers: ["Aspek Pembanding", "NADH", "FADH2"],
+        rows: [
+          ["Sumber Produksi", "Glikolisis (2), Dekarboksilasi Oksidatif (2), Siklus Krebs (6)", "Siklus Krebs (2)"],
+          ["Titik Masuk STE", "Kompleks I (NADH dehidrogenase)", "Kompleks II (suksinat dehidrogenase)"],
+          ["Pompa Proton H+", "Melewati Kompleks I (4 H+), III (4 H+), dan IV (2 H+)", "Kompleks II tidak memompa H+; hanya lewat III (4 H+) & IV (2 H+)"],
+          ["Kesetaraan Energi ATP", "Sekitar 2,5 – 3 ATP per molekul", "Sekitar 1,5 – 2 ATP per molekul"]
+        ]
+      },
+      {
+        title: "2. Empat Kompleks Sistem Transpor Elektron (STE) & Kompleks V",
+        badge: "Bab 3 • Mitokondria",
+        badgeClass: "badge-ch3",
+        headers: ["Kompleks", "Nama Enzim", "Jumlah H+ Dipompa", "Peran Utama"],
+        rows: [
+          ["Kompleks I", "NADH dehidrogenase", "4 H+", "Menerima elektron dari NADH dan memompa proton ke ruang antarmembran"],
+          ["Kompleks II", "Suksinat dehidrogenase", "0 H+ (Tidak memompa)", "Menerima elektron dari FADH2"],
+          ["Kompleks III", "Sitokrom bc1", "4 H+", "Meneruskan elektron dalam rantai redoks sambil memompa proton"],
+          ["Kompleks IV", "Sitokrom c oksidase", "2 H+", "Mentransfer elektron ke oksigen (O2) sebagai akseptor elektron terakhir"],
+          ["Kompleks V", "ATP sintase", "Aliran balik H+", "Memanfaatkan proton motive force untuk menyatukan ADP + Pi menjadi ATP"]
+        ]
+      },
+      {
+        title: "3. Jenis-Jenis Lipoprotein & Jalur Transpornya",
+        badge: "Bab 2 • Lemak",
+        badgeClass: "badge-ch2",
+        headers: ["Lipoprotein", "Jalur & Asal", "Muatan Utama & Fungsi"],
+        rows: [
+          ["Kilomikron", "Jalur Eksogen (Usus → Limfatik → Darah)", "Mengangkut trigliserida makanan dari usus ke jaringan (dipecah LPL); sisa diambil hati"],
+          ["VLDL", "Jalur Endogen (Dibentuk di Hati)", "Mengangkut trigliserida & kolesterol dari hati ke jaringan; setelah dipecah LPL menjadi IDL"],
+          ["IDL", "Jalur Endogen (Perantara VLDL → LDL)", "Lipoprotein antara hasil pemecahan trigliserida VLDL yang berubah menjadi LDL"],
+          ["LDL", "Jalur Endogen (Dari IDL)", "Membawa kolesterol ke jaringan; bila berlebih menumpuk di dinding arteri"],
+          ["HDL", "Transpor Balik Kolesterol", "Mengambil kelebihan kolesterol dari jaringan perifer & makrofag → ester kolesterol → kembali ke hati → dibuang lewat empedu"]
+        ]
+      },
+      {
+        title: "4. Klasifikasi Nasib Kerangka Karbon Asam Amino (Glukogenik vs Ketogenik)",
+        badge: "Bab 1 • Protein",
+        badgeClass: "badge-ch1",
+        headers: ["Kelompok", "Daftar Asam Amino", "Molekul Tujuan / Jalur"],
+        rows: [
+          ["Ketogenik Murni (2)", "Leusin, Lisin", "Hanya menjadi asetil-KoA atau asetoasetil-KoA (tidak dapat menjadi glukosa)"],
+          ["Glukogenik + Ketogenik (4)", "Isoleusin, Fenilalanin, Triptofan, Tirosin", "Dapat membentuk glukosa sekaligus asetil-KoA/asetoasetil-KoA"],
+          ["Glukogenik Murni (14)", "Alanin, arginin, asparagin, aspartat, sistein, glutamat, glutamin, glisin, histidin, metionin, prolin, serin, treonin, valin", "Masuk lewat piruvat, alfa-ketoglutarat, suksinil-KoA, fumarat, atau oksaloasetat untuk glukoneogenesis"]
+        ]
+      },
+      {
+        title: "5. Perbandingan Diabetes Melitus (DM) Tipe 1 vs DM Tipe 2",
+        badge: "Bab 3 • Regulasi Glukosa",
+        badgeClass: "badge-ch3",
+        headers: ["Aspek", "DM Tipe 1", "DM Tipe 2"],
+        rows: [
+          ["Penyebab Utama", "Kerusakan autoimun sel beta pankreas", "Resistensi insulin disertai defisiensi insulin relatif"],
+          ["Status Insulin", "Defisiensi insulin absolut", "Insulin tidak bekerja efektif (resistensi) + penurunan sekresi relatif"],
+          ["Gejala Klinis Klasik", "Trias: poliuria (sering BAK), polidipsia (sering haus), polifagia (sering lapar)", "Trias: poliuria, polidipsia, polifagia (berkembang bertahap)"],
+          ["Target Normal PERKENI", "Puasa: 70–99 mg/dL; 2 jam setelah makan: < 140 mg/dL", "Puasa: 70–99 mg/dL; 2 jam setelah makan: < 140 mg/dL (waspada hipoglikemia < 70 mg/dL)"]
+        ]
+      },
+      {
+        title: "6. Perbandingan Galaktosemia vs Intoleransi Laktosa",
+        badge: "Bab 3 • Kelainan Karbohidrat",
+        badgeClass: "badge-ch3",
+        headers: ["Aspek", "Galaktosemia", "Intoleransi Laktosa"],
+        rows: [
+          ["Defisiensi Enzim", "Enzim GALT (Galactose-1-phosphate uridylyltransferase)", "Enzim laktase di brush border usus halus"],
+          ["Mekanisme Patologi", "Galaktosa menumpuk dan diubah menjadi galaktitol toksik", "Laktosa tidak tercerna masuk ke usus besar dan difermentasi bakteri"],
+          ["Gejala / Organ Terdampak", "Kerusakan hati, mata (katarak), dan otak", "Diare, kram perut, dan kembung"],
+          ["Tata Laksana Gizi", "Diet bebas galaktosa dan laktosa seumur hidup", "Pembatasan/pengaturan asupan laktosa sesuai toleransi"]
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       STATE & LOCALSTORAGE MANAGEMENT
+    ========================================================================= */
+    const STORAGE_KEY = "metabolearn_utu_v1";
+    const defaultState = {
+      theme: "light",
+      activeView: "beranda",
+      activeChapter: 1,
+      completedTopics: [],
+      bookmarks: [],
+      fcStatus: {}, // { fc1: 'known' | 'repeat' }
+      quizBestScore: null,
+      completedEssays: [],
+      completedSorts: []
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Abaikan jika private browsing membatasi storage
+      }
+      updateAllProgressUI();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    /* =========================================================================
+       TEMA TERANG / GELAP & NAVIGASI VIEW
+    ========================================================================= */
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", appState.theme);
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === "light" ? "dark" : "light";
+      applyTheme();
+      saveState();
+      showToast(appState.theme === "dark" ? "Mode Gelap Aktif 🌙" : "Mode Terang Aktif ☀️");
+    }
+
+    function switchView(target) {
+      appState.activeView = target;
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === "view-" + target);
+      });
+      document.querySelectorAll(".nav-btn, .bnav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === target);
+      });
+      // Tampilkan hero penuh di beranda, sembunyikan di sub-menu agar fokus belajar
+      document.getElementById("heroBanner").style.display = target === "beranda" ? "grid" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      saveState();
+    }
+
+    function openChapterDirectly(chNum) {
+      appState.activeChapter = chNum;
+      switchView("materi");
+      renderChapterView();
+    }
+
+    /* =========================================================================
+       UPDATE PROGRES & REKAP BERANDA
+    ========================================================================= */
+    function getChapterProgress(ch) {
+      const chTopics = TOPICS_DATA.filter(t => t.ch === ch);
+      const done = chTopics.filter(t => appState.completedTopics.includes(t.id)).length;
+      return Math.round((done / chTopics.length) * 100);
+    }
+
+    function updateAllProgressUI() {
+      const p1 = getChapterProgress(1);
+      const p2 = getChapterProgress(2);
+      const p3 = getChapterProgress(3);
+      const overall = Math.round((appState.completedTopics.length / TOPICS_DATA.length) * 100);
+
+      document.getElementById("ch1PctText").textContent = p1 + "%";
+      document.getElementById("ch2PctText").textContent = p2 + "%";
+      document.getElementById("ch3PctText").textContent = p3 + "%";
+      document.getElementById("ch1Bar").style.width = p1 + "%";
+      document.getElementById("ch2Bar").style.width = p2 + "%";
+      document.getElementById("ch3Bar").style.width = p3 + "%";
+      document.getElementById("overallProgressBadge").textContent = `Total Penguasaan Materi: ${overall}%`;
+
+      document.getElementById("tabCh1Badge").textContent = p1 + "%";
+      document.getElementById("tabCh2Badge").textContent = p2 + "%";
+      document.getElementById("tabCh3Badge").textContent = p3 + "%";
+
+      const knownCount = Object.values(appState.fcStatus).filter(v => v === "known").length;
+      document.getElementById("statFlashcard").textContent = `${knownCount} / ${FLASHCARDS_DATA.length}`;
+      document.getElementById("statQuizBest").textContent = appState.quizBestScore !== null ? `${appState.quizBestScore}%` : "-";
+      document.getElementById("statEssayDone").textContent = `${appState.completedEssays.length} / ${ESSAY_QUESTIONS.length}`;
+      document.getElementById("statSortDone").textContent = `${appState.completedSorts.length} / ${SORT_CHALLENGES.length}`;
+
+      renderBookmarksList();
+    }
+
+    function renderBookmarksList() {
+      const container = document.getElementById("bookmarkListContainer");
+      const badge = document.getElementById("bookmarkCountBadge");
+      badge.textContent = `${appState.bookmarks.length} item`;
+
+      if (appState.bookmarks.length === 0) {
+        container.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted); padding:10px 0;">Belum ada poin penting yang disimpan. Klik ikon bintang (☆) pada poin materi untuk menyimpannya di sini.</p>`;
+        return;
+      }
+
+      const allFacts = [];
+      TOPICS_DATA.forEach(t => t.facts.forEach(f => allFacts.push({ ...f, ch: t.ch, topicTitle: t.title })));
+
+      container.innerHTML = appState.bookmarks.map(fid => {
+        const found = allFacts.find(x => x.id === fid);
+        if (!found) return "";
+        return `
+          <div style="padding:10px 12px; border-radius:12px; background:var(--bg-subtle); margin-bottom:8px; font-size:0.85rem; display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+            <div>
+              <span class="badge badge-ch${found.ch}" style="margin-bottom:4px;">Bab ${found.ch}</span>
+              <div>${found.html}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="toggleBookmark('${found.id}')" title="Hapus Bookmark">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       PENCARIAN GLOBAL DI BERANDA
+    ========================================================================= */
+    function handleGlobalSearch(query) {
+      const box = document.getElementById("globalSearchResults");
+      const q = query.trim().toLowerCase();
+      if (q.length < 2) {
+        box.innerHTML = "";
+        return;
+      }
+
+      const matches = [];
+      TOPICS_DATA.forEach(topic => {
+        topic.facts.forEach(fact => {
+          const plain = fact.html.replace(/<[^>]*>/g, "");
+          if (plain.toLowerCase().includes(q) || topic.title.toLowerCase().includes(q)) {
+            matches.push({ ch: topic.ch, topicTitle: topic.title, html: fact.html });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        box.innerHTML = `<p style="font-size:0.88rem; color:var(--text-muted);">Tidak ditemukan istilah "${query}".</p>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:8px;">Ditemukan ${matches.length} poin relevan:</div>
+        <div style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto;">
+          ${matches.slice(0, 12).map(m => `
+            <div style="padding:11px 13px; border-radius:12px; background:var(--bg-subtle); font-size:0.88rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <span class="badge badge-ch${m.ch}">Bab ${m.ch} • ${m.topicTitle}</span>
+                <button class="btn btn-outline btn-sm" onclick="openChapterDirectly(${m.ch})">Lihat Bab →</button>
+              </div>
+              <div>${m.html}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       RENDER HALAMAN MATERI (DIAGRAM ALUR INTERAKTIF + ACCORDION)
+    ========================================================================= */
+    let selectedDiagramStep = 0;
+
+    function renderChapterView() {
+      const ch = appState.activeChapter;
+      document.querySelectorAll(".ch-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.dataset.ch) === ch);
+      });
+
+      // Render Diagram Alur Interaktif
+      const diag = CHAPTER_DIAGRAMS[ch];
+      if (selectedDiagramStep >= diag.steps.length) selectedDiagramStep = 0;
+
+      const diagContainer = document.getElementById("interactiveDiagramContainer");
+      diagContainer.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <span class="badge badge-ch${ch}">DIAGRAM ALUR INTERAKTIF BAB ${ch}</span>
+            <h3 style="font-size:1.1rem; margin-top:6px;">${diag.title}</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted);">${diag.subtitle}</p>
+          </div>
+        </div>
+        <div class="flow-track">
+          ${diag.steps.map((st, idx) => `
+            <div class="flow-node ${idx === selectedDiagramStep ? 'selected-ch' + ch : ''}" onclick="selectDiagramNode(${idx})">
+              <span class="flow-step-num">${st.num}</span>
+              <div class="flow-step-title">${st.title}</div>
+            </div>
+            ${idx < diag.steps.length - 1 ? '<span class="flow-arrow">➔</span>' : ''}
+          `).join("")}
+        </div>
+        <div class="flow-detail-panel">
+          <strong>${diag.steps[selectedDiagramStep].num} — ${diag.steps[selectedDiagramStep].title}:</strong>
+          <p style="margin-top:4px;">${diag.steps[selectedDiagramStep].detail}</p>
+        </div>
+      `;
+
+      // Render Accordion Sub-Materi
+      const topics = TOPICS_DATA.filter(t => t.ch === ch);
+      const topicsContainer = document.getElementById("chapterTopicsContainer");
+      topicsContainer.innerHTML = topics.map((t, index) => {
+        const isDone = appState.completedTopics.includes(t.id);
+        return `
+          <div class="topic-item ${index === 0 ? 'open' : ''}" id="topic_${t.id}">
+            <button class="topic-head" onclick="toggleTopicAccordion('${t.id}')">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span>${t.title}</span>
+                ${isDone ? '<span class="badge badge-mint">✓ Selesai</span>' : ''}
+              </div>
+              <svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="topic-body">
+              <ul class="fact-list">
+                ${t.facts.map(f => {
+                  const saved = appState.bookmarks.includes(f.id);
+                  return `
+                    <li class="fact-card">
+                      <div>${f.html}</div>
+                      <button class="bookmark-btn ${saved ? 'saved' : ''}" onclick="toggleBookmark('${f.id}')" title="Simpan Bookmark">
+                        ${saved ? '★' : '☆'}
+                      </button>
+                    </li>
+                  `;
+                }).join("")}
+              </ul>
+              <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+                <button class="btn ${isDone ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="toggleTopicDone('${t.id}')">
+                  ${isDone ? '✓ Sudah Dipahami (Batalkan)' : '✓ Tandai Sub-Bab Selesai'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectDiagramNode(idx) {
+      selectedDiagramStep = idx;
+      renderChapterView();
+    }
+
+    function toggleTopicAccordion(topicId) {
+      const el = document.getElementById("topic_" + topicId);
+      if (el) el.classList.toggle("open");
+    }
+
+    function toggleTopicDone(topicId) {
+      const idx = appState.completedTopics.indexOf(topicId);
+      if (idx === -1) {
+        appState.completedTopics.push(topicId);
+        showToast("Sub-bab ditandai selesai! Progres diperbarui.");
+      } else {
+        appState.completedTopics.splice(idx, 1);
+      }
+      saveState();
+      renderChapterView();
+    }
+
+    function toggleBookmark(factId) {
+      const idx = appState.bookmarks.indexOf(factId);
+      if (idx === -1) {
+        appState.bookmarks.push(factId);
+        showToast("Ditambahkan ke Bookmark ⭐");
+      } else {
+        appState.bookmarks.splice(idx, 1);
+        showToast("Dihapus dari Bookmark");
+      }
+      saveState();
+      if (appState.activeView === "materi") renderChapterView();
+    }
+
+    /* =========================================================================
+       FLASHCARD LOGIC
+    ========================================================================= */
+    let fcDeck = [...FLASHCARDS_DATA];
+    let fcIndex = 0;
+
+    function filterFlashcards() {
+      const val = document.getElementById("fcFilterChapter").value;
+      if (val === "all") {
+        fcDeck = [...FLASHCARDS_DATA];
+      } else if (val === "review") {
+        fcDeck = FLASHCARDS_DATA.filter(c => appState.fcStatus[c.id] === "repeat");
+        if (fcDeck.length === 0) {
+          showToast("Tidak ada kartu yang ditandai 'Ulangi Nanti'. Menampilkan semua.");
+          fcDeck = [...FLASHCARDS_DATA];
+          document.getElementById("fcFilterChapter").value = "all";
+        }
+      } else {
+        fcDeck = FLASHCARDS_DATA.filter(c => String(c.ch) === val);
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const scene = document.getElementById("flashcardScene");
+      scene.classList.remove("flipped");
+      const card = fcDeck[fcIndex];
+      if (!card) return;
+
+      document.getElementById("fcCounterBadge").textContent = `Kartu ${fcIndex + 1} dari ${fcDeck.length}`;
+      const chBadge = document.getElementById("fcChapterBadge");
+      chBadge.className = `badge badge-ch${card.ch}`;
+      chBadge.textContent = `Bab ${card.ch}: ${card.ch === 1 ? 'Protein' : card.ch === 2 ? 'Lemak' : 'Karbohidrat'}`;
+
+      const st = appState.fcStatus[card.id];
+      const stBadge = document.getElementById("fcStatusBadge");
+      if (st === "known") {
+        stBadge.textContent = "✓ Sudah Hafal";
+        stBadge.className = "badge badge-mint";
+      } else if (st === "repeat") {
+        stBadge.textContent = "↻ Perlu Diulang";
+        stBadge.className = "badge badge-ch2";
+      } else {
+        stBadge.textContent = "Belum Ditandai";
+        stBadge.className = "badge";
+      }
+
+      document.getElementById("fcFrontText").textContent = card.term;
+      document.getElementById("fcBackText").textContent = card.def;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =========================================================================
+       KUIS PILIHAN GANDA (45 SOAL) & KONFETI
+    ========================================================================= */
+    let activeQuiz = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function startQuiz() {
+      const scope = document.getElementById("quizScopeSelect").value;
+      const count = Number(document.getElementById("quizCountSelect").value);
+
+      let pool = scope === "all"
+        ? [...QUIZ_QUESTIONS]
+        : QUIZ_QUESTIONS.filter(q => String(q.ch) === scope);
+
+      pool = shuffleArray(pool).slice(0, Math.min(count, pool.length));
+      // Acak opsi jawaban sambil menjaga indeks jawaban benar
+      activeQuiz = pool.map(item => {
+        const mapped = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const shuffledOpts = shuffleArray(mapped);
+        return {
+          ...item,
+          shuffledOpts,
+          correctIdx: shuffledOpts.findIndex(o => o.isCorrect)
+        };
+      });
+
+      quizIdx = 0;
+      quizScore = 0;
+      document.getElementById("quizSetupCard").style.display = "none";
+      document.getElementById("quizResultCard").style.display = "none";
+      document.getElementById("quizPlayCard").style.display = "block";
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const item = activeQuiz[quizIdx];
+      document.getElementById("quizProgressText").textContent = `Soal ${quizIdx + 1} / ${activeQuiz.length}`;
+      document.getElementById("quizLiveScore").textContent = `Benar: ${quizScore}`;
+      document.getElementById("quizProgressBar").style.width = `${((quizIdx) / activeQuiz.length) * 100}%`;
+
+      const tag = document.getElementById("quizQuestionTag");
+      tag.className = `badge badge-ch${item.ch}`;
+      tag.textContent = `Bab ${item.ch}`;
+
+      document.getElementById("quizQuestionText").textContent = item.q;
+      document.getElementById("quizFeedbackBox").style.display = "none";
+      document.getElementById("nextQuizBtn").style.display = "none";
+
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("quizOptionsBox").innerHTML = item.shuffledOpts.map((opt, idx) => `
+        <button class="quiz-option" onclick="selectQuizOption(${idx})">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${opt.text}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectQuizOption(chosenIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = activeQuiz[quizIdx];
+      const buttons = document.querySelectorAll("#quizOptionsBox .quiz-option");
+      const isRight = chosenIdx === item.correctIdx;
+
+      if (isRight) quizScore++;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.correctIdx) btn.classList.add("correct");
+        else if (idx === chosenIdx) btn.classList.add("wrong");
+      });
+
+      document.getElementById("quizLiveScore").textContent = `Benar: ${quizScore}`;
+      const fb = document.getElementById("quizFeedbackBox");
+      fb.style.display = "block";
+      fb.style.borderLeftColor = isRight ? "#16A34A" : "#DC2626";
+      document.getElementById("quizFeedbackTitle").textContent = isRight ? "✅ Jawaban Tepat!" : "❌ Kurang Tepat";
+      document.getElementById("quizFeedbackExp").textContent = item.exp;
+
+      const nextBtn = document.getElementById("nextQuizBtn");
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = quizIdx === activeQuiz.length - 1 ? "Lihat Skor Akhir →" : "Soal Berikutnya →";
+    }
+
+    function finishQuiz() {
+      const pct = Math.round((quizScore / activeQuiz.length) * 100);
+      if (appState.quizBestScore === null || pct > appState.quizBestScore) {
+        appState.quizBestScore = pct;
+        saveState();
+      }
+
+      document.getElementById("quizPlayCard").style.display = "none";
+      document.getElementById("quizResultCard").style.display = "block";
+      document.getElementById("quizFinalScore").textContent = `${pct}% (${quizScore}/${activeQuiz.length})`;
+
+      if (pct >= 80) {
+        document.getElementById("quizResultEmoji").textContent = "🏆🎉";
+        document.getElementById("quizResultTitle").textContent = "Luar Biasa! Penguasaan Sangat Baik!";
+        launchConfetti();
+      } else if (pct >= 60) {
+        document.getElementById("quizResultEmoji").textContent = "👏✨";
+        document.getElementById("quizResultTitle").textContent = "Bagus! Terus Pertahankan!";
+      } else {
+        document.getElementById("quizResultEmoji").textContent = "📚💪";
+        document.getElementById("quizResultTitle").textContent = "Terus Berlatih, Kamu Pasti Bisa!";
+      }
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#0F4D3A", "#2E8B6E", "#F5A442", "#F7C948", "#2563EB", "#EA580C"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2,
+        rot: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /* =========================================================================
+       LATIHAN URAIAN & MODE SIMULASI TIMER (5 SOAL)
+    ========================================================================= */
+    let activeEssayFilter = "all";
+
+    function renderEssayList() {
+      const list = activeEssayFilter === "all"
+        ? ESSAY_QUESTIONS
+        : ESSAY_QUESTIONS.filter(e => String(e.ch) === activeEssayFilter);
+
+      document.getElementById("essayListContainer").innerHTML = list.map((item, idx) => {
+        const isDone = appState.completedEssays.includes(item.id);
+        return `
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <span class="badge badge-ch${item.ch}">Bab ${item.ch} • Soal Uraian #${idx + 1}</span>
+              ${isDone ? '<span class="badge badge-mint">✓ Dikuasai</span>' : ''}
+            </div>
+            <h3 style="font-size:1.02rem; margin-bottom:8px; line-height:1.45;">${item.q}</h3>
+            <textarea class="essay-textarea" placeholder="Ketik draf jawabanmu di sini sebelum membuka kerangka jawaban..."></textarea>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="toggleEssayKey('${item.id}')">👁 Lihat Kerangka Jawaban</button>
+              <button class="btn ${isDone ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="toggleEssayDone('${item.id}')">
+                ${isDone ? '✓ Sudah Dikuasai' : 'Tandai Dikuasai'}
+              </button>
+            </div>
+            <div class="answer-key-box" id="ekey_${item.id}" style="display:none;">
+              <strong>Kerangka Jawaban & Poin Kunci:</strong>
+              <ul style="margin-top:6px; padding-left:18px;">
+                ${item.key.map(k => `<li style="margin-bottom:4px;">${k}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleEssayKey(id) {
+      const el = document.getElementById("ekey_" + id);
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function toggleEssayDone(id) {
+      const idx = appState.completedEssays.indexOf(id);
+      if (idx === -1) {
+        appState.completedEssays.push(id);
+        showToast("Soal uraian ditandai dikuasai!");
+      } else {
+        appState.completedEssays.splice(idx, 1);
+      }
+      saveState();
+      renderEssayList();
+    }
+
+    // Mode Simulasi Ujian 5 Soal dengan Timer
+    let simQuestions = [];
+    let simAnswers = [];
+    let simCurrentIdx = 0;
+    let simTimerInterval = null;
+    let simSecondsLeft = 900; // 15 menit
+
+    function startSimulasiUraian() {
+      simQuestions = shuffleArray(ESSAY_QUESTIONS).slice(0, 5);
+      simAnswers = ["", "", "", "", ""];
+      simCurrentIdx = 0;
+      simSecondsLeft = 900;
+
+      document.getElementById("simSetupBox").style.display = "none";
+      document.getElementById("simReviewBox").style.display = "none";
+      document.getElementById("simActiveBox").style.display = "block";
+
+      renderSimQuestion();
+      clearInterval(simTimerInterval);
+      simTimerInterval = setInterval(() => {
+        simSecondsLeft--;
+        const m = String(Math.floor(simSecondsLeft / 60)).padStart(2, "0");
+        const s = String(simSecondsLeft % 60).padStart(2, "0");
+        document.getElementById("simTimerDisplay").textContent = `⏱ ${m}:${s}`;
+        if (simSecondsLeft <= 0) {
+          finishSimulasiUraian();
+        }
+      }, 1000);
+    }
+
+    function renderSimQuestion() {
+      const q = simQuestions[simCurrentIdx];
+      document.getElementById("simStepPills").innerHTML = simQuestions.map((_, i) => `
+        <button class="btn btn-sm ${i === simCurrentIdx ? 'btn-primary' : 'btn-outline'}" onclick="jumpSimQuestion(${i})">${i + 1}</button>
+      `).join("");
+
+      const tag = document.getElementById("simQTag");
+      tag.className = `badge badge-ch${q.ch}`;
+      tag.textContent = `Soal ${simCurrentIdx + 1} dari 5 • Bab ${q.ch}`;
+
+      document.getElementById("simQText").textContent = q.q;
+      document.getElementById("simTextarea").value = simAnswers[simCurrentIdx];
+      document.getElementById("simPrevBtn").disabled = simCurrentIdx === 0;
+      document.getElementById("simNextBtn").disabled = simCurrentIdx === 4;
+    }
+
+    function saveCurrentSimDraft() {
+      simAnswers[simCurrentIdx] = document.getElementById("simTextarea").value;
+    }
+
+    function jumpSimQuestion(idx) {
+      saveCurrentSimDraft();
+      simCurrentIdx = idx;
+      renderSimQuestion();
+    }
+
+    function finishSimulasiUraian() {
+      saveCurrentSimDraft();
+      clearInterval(simTimerInterval);
+      document.getElementById("simActiveBox").style.display = "none";
+      const rev = document.getElementById("simReviewBox");
+      rev.style.display = "block";
+
+      rev.innerHTML = `
+        <div class="card" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3>📋 Hasil Evaluasi Mandiri Simulasi Uraian</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Bandingkan jawabanmu dengan poin kunci resmi di bawah ini.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="startSimulasiUraian()">↻ Simulasi Baru</button>
+        </div>
+        ${simQuestions.map((q, i) => `
+          <div class="card" style="margin-bottom:14px;">
+            <span class="badge badge-ch${q.ch}">Soal #${i + 1} • Bab ${q.ch}</span>
+            <h4 style="margin:8px 0;">${q.q}</h4>
+            <div style="padding:12px; border-radius:12px; background:var(--bg-subtle); margin-bottom:10px; font-size:0.9rem;">
+              <strong>Jawaban Anda:</strong>
+              <p style="margin-top:4px; white-space:pre-wrap;">${simAnswers[i].trim() || "(Tidak dijawab)"}</p>
+            </div>
+            <div class="answer-key-box" style="margin-top:0;">
+              <strong>Kerangka Jawaban Kunci:</strong>
+              <ul style="margin-top:6px; padding-left:18px;">
+                ${q.key.map(k => `<li style="margin-bottom:4px;">${k}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    /* =========================================================================
+       LATIHAN URUTKAN (DRAG & TAP PANAH)
+    ========================================================================= */
+    let activeSortIdx = 0;
+    let currentSortOrder = [];
+    let dragSrcIndex = null;
+
+    function initSortChallenge(idx) {
+      activeSortIdx = idx;
+      const ch = SORT_CHALLENGES[idx];
+      // Pastikan hasil acak tidak langsung sama dengan urutan benar
+      let shuffled = shuffleArray(ch.items);
+      if (shuffled.every((v, i) => v === ch.items[i])) {
+        shuffled.reverse();
+      }
+      currentSortOrder = shuffled;
+      document.getElementById("sortFeedbackBox").style.display = "none";
+      renderSortUI();
+    }
+
+    function renderSortUI() {
+      document.getElementById("sortChallengeTabs").innerHTML = SORT_CHALLENGES.map((c, idx) => {
+        const done = appState.completedSorts.includes(c.id);
+        return `
+          <button class="btn btn-sm ${idx === activeSortIdx ? 'btn-primary' : 'btn-outline'}" onclick="initSortChallenge(${idx})">
+            ${done ? '✓ ' : ''}Tantangan ${idx + 1}
+          </button>
+        `;
+      }).join("");
+
+      const ch = SORT_CHALLENGES[activeSortIdx];
+      document.getElementById("sortTag").textContent = ch.tag;
+      document.getElementById("sortTitle").textContent = ch.title;
+
+      const container = document.getElementById("sortItemsContainer");
+      container.innerHTML = currentSortOrder.map((text, idx) => `
+        <div class="sort-item" draggable="true" data-idx="${idx}">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="opt-letter">${idx + 1}</span>
+            <span style="font-size:0.92rem; font-weight:600;">${text}</span>
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button class="btn btn-outline btn-sm" onclick="moveSortItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} aria-label="Naik">▲</button>
+            <button class="btn btn-outline btn-sm" onclick="moveSortItem(${idx}, 1)" ${idx === currentSortOrder.length - 1 ? 'disabled' : ''} aria-label="Turun">▼</button>
+          </div>
+        </div>
+      `).join("");
+
+      // Pasang Drag & Drop listener
+      container.querySelectorAll(".sort-item").forEach(el => {
+        el.addEventListener("dragstart", e => {
+          dragSrcIndex = Number(el.dataset.idx);
+          el.classList.add("dragging");
+          e.dataTransfer.effectAllowed = "move";
+        });
+        el.addEventListener("dragend", () => el.classList.remove("dragging"));
+        el.addEventListener("dragover", e => e.preventDefault());
+        el.addEventListener("drop", e => {
+          e.preventDefault();
+          const targetIdx = Number(el.dataset.idx);
+          if (dragSrcIndex !== null && dragSrcIndex !== targetIdx) {
+            const moved = currentSortOrder.splice(dragSrcIndex, 1)[0];
+            currentSortOrder.splice(targetIdx, 0, moved);
+            renderSortUI();
+          }
+        });
+      });
+    }
+
+    function moveSortItem(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentSortOrder.length) return;
+      [currentSortOrder[idx], currentSortOrder[target]] = [currentSortOrder[target], currentSortOrder[idx]];
+      renderSortUI();
+    }
+
+    function checkSortAnswer() {
+      const ch = SORT_CHALLENGES[activeSortIdx];
+      const nodes = document.querySelectorAll("#sortItemsContainer .sort-item");
+      let allCorrect = true;
+
+      nodes.forEach((node, idx) => {
+        node.classList.remove("is-right", "is-wrong");
+        if (currentSortOrder[idx] === ch.items[idx]) {
+          node.classList.add("is-right");
+        } else {
+          node.classList.add("is-wrong");
+          allCorrect = false;
+        }
+      });
+
+      const fb = document.getElementById("sortFeedbackBox");
+      fb.style.display = "block";
+      if (allCorrect) {
+        if (!appState.completedSorts.includes(ch.id)) {
+          appState.completedSorts.push(ch.id);
+          saveState();
+          renderSortUI();
+          // Re-apply green classes after UI refresh
+          document.querySelectorAll("#sortItemsContainer .sort-item").forEach(n => n.classList.add("is-right"));
+        }
+        fb.innerHTML = `<strong>🎉 Urutan 100% Tepat!</strong><p style="margin-top:4px; font-size:0.9rem;">${ch.explanation}</p>`;
+        launchConfetti();
+      } else {
+        fb.innerHTML = `<strong>⚠️ Masih ada langkah yang belum tepat urutannya (ditandai merah).</strong><p style="margin-top:4px; font-size:0.88rem;">Silakan geser atau gunakan tombol ▲ ▼ untuk memperbaiki urutan lalu periksa kembali.</p>`;
+      }
+    }
+
+    /* =========================================================================
+       RENDER TABEL CEPAT
+    ========================================================================= */
+    function renderCheatTables() {
+      document.getElementById("cheatTablesContainer").innerHTML = CHEAT_TABLES.map(tbl => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="font-size:1.06rem;">${tbl.title}</h3>
+            <span class="badge ${tbl.badgeClass}">${tbl.badge}</span>
+          </div>
+          <div class="table-wrap">
+            <table class="cheat-table">
+              <thead>
+                <tr>${tbl.headers.map(h => `<th>${h}</th>`).join("")}</tr>
+              </thead>
+              <tbody>
+                ${tbl.rows.map(row => `
+                  <tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       MODE KILAT 10 MENIT (MODAL INTERAKTIF)
+    ========================================================================= */
+    let quickTimer = null;
+    let quickSecs = 600;
+    let quickQuizSet = [];
+    let quickQuizIdx = 0;
+    let quickQuizHits = 0;
+
+    function openQuick10MinModal() {
+      quickSecs = 600;
+      document.getElementById("quickModal").classList.add("open");
+      clearInterval(quickTimer);
+      quickTimer = setInterval(() => {
+        quickSecs--;
+        const m = String(Math.floor(quickSecs / 60)).padStart(2, "0");
+        const s = String(quickSecs % 60).padStart(2, "0");
+        document.getElementById("quickTimerBadge").textContent = `⏱ ${m}:${s}`;
+        if (quickSecs <= 0) {
+          clearInterval(quickTimer);
+          showToast("Waktu Mode Kilat 10 Menit selesai!");
+        }
+      }, 1000);
+
+      renderQuickPhase1();
+    }
+
+    function renderQuickPhase1() {
+      const body = document.getElementById("quickModalBody");
+      body.innerHTML = `
+        <div style="padding:14px; border-radius:14px; background:var(--bg-subtle); margin-bottom:14px;">
+          <strong>Tahap 1 (5 Menit): Ringkasan Inti 3 Pabrik Metabolisme</strong>
+          <ul style="margin-top:8px; padding-left:18px; font-size:0.9rem; display:flex; flex-direction:column; gap:6px;">
+            <li><strong>Protein (15% energi):</strong> Dicerna pepsin (lambung), tripsin-kimotripsin-elastase & peptidase (usus halus). Katabolisme via deaminasi di hati menghasilkan amonia (dibuang lewat siklus urea ke ginjal) + 7 kerangka karbon. Ketogenik murni: leusin & lisin.</li>
+            <li><strong>Lemak (9 kkal/g):</strong> Garam empedu + hasil cerna membentuk misel → enterosit. Jalur eksogen (kilomikron via limfatik + LPL), jalur endogen (VLDL → IDL → LDL), transpor balik kolesterol (HDL ke hati). Beta-oksidasi terjadi di matriks mitokondria.</li>
+            <li><strong>Karbohidrat & STE:</strong> Glikolisis (sitosol, 2 ATP, 2 NADH) → Dekarboksilasi oksidatif (2 NADH) → Siklus Krebs (6 NADH, 2 FADH2) → STE krista (Kompleks I 4H+, II 0H+, III 4H+, IV 2H+ ke O2; Kompleks V ATP sintase). Aerob = 30–32 ATP; Anaerob = 2 ATP.</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="startQuickPhase2()">Lanjut Tahap 2: 5 Soal Kilat →</button>
+      `;
+    }
+
+    function startQuickPhase2() {
+      quickQuizSet = shuffleArray(QUIZ_QUESTIONS).slice(0, 5);
+      quickQuizIdx = 0;
+      quickQuizHits = 0;
+      renderQuickQuizStep();
+    }
+
+    function renderQuickQuizStep() {
+      const body = document.getElementById("quickModalBody");
+      if (quickQuizIdx >= quickQuizSet.length) {
+        clearInterval(quickTimer);
+        body.innerHTML = `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:2.4rem;">⚡🎯</div>
+            <h4 style="font-size:1.3rem; margin:6px 0;">Sesi Kilat Selesai!</h4>
+            <p style="color:var(--text-muted); margin-bottom:14px;">Skor kuis kilatmu: <strong>${quickQuizHits} dari 5 benar</strong></p>
+            <button class="btn btn-primary" onclick="closeQuick10MinModal()">Selesai & Tutup</button>
+          </div>
+        `;
+        if (quickQuizHits >= 4) launchConfetti();
+        return;
+      }
+
+      const item = quickQuizSet[quickQuizIdx];
+      body.innerHTML = `
+        <div style="margin-bottom:8px;">
+          <span class="badge badge-ch${item.ch}">Soal Kilat ${quickQuizIdx + 1} / 5 • Bab ${item.ch}</span>
+        </div>
+        <h4 style="margin-bottom:12px;">${item.q}</h4>
+        <div>
+          ${item.opts.map((opt, idx) => `
+            <button class="quiz-option" onclick="answerQuickStep(${idx})">${opt}</button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function answerQuickStep(chosen) {
+      const item = quickQuizSet[quickQuizIdx];
+      if (chosen === item.ans) quickQuizHits++;
+      quickQuizIdx++;
+      renderQuickQuizStep();
+    }
+
+    function closeQuick10MinModal() {
+      clearInterval(quickTimer);
+      document.getElementById("quickModal").classList.remove("open");
+    }
+
+    /* =========================================================================
+       INISIALISASI EVENT LISTENER & STARTUP
+    ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      updateAllProgressUI();
+      renderChapterView();
+      renderFlashcard();
+      renderEssayList();
+      initSortChallenge(0);
+      renderCheatTables();
+
+      // Navigasi Sidebar & Bottom Bar
+      document.querySelectorAll(".nav-btn, .bnav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.dataset.target));
+      });
+
+      // Theme Toggles
+      document.getElementById("desktopThemeBtn").addEventListener("click", toggleTheme);
+      document.getElementById("mobileThemeBtn").addEventListener("click", toggleTheme);
+
+      // Hero Action Buttons
+      document.getElementById("btnContinueLearn").addEventListener("click", () => {
+        const nextTopic = TOPICS_DATA.find(t => !appState.completedTopics.includes(t.id));
+        openChapterDirectly(nextTopic ? nextTopic.ch : appState.activeChapter);
+      });
+      document.getElementById("btnQuick10Min").addEventListener("click", openQuick10MinModal);
+      document.getElementById("closeQuickModalBtn").addEventListener("click", closeQuick10MinModal);
+
+      // Global Search
+      document.getElementById("globalSearchInput").addEventListener("input", e => {
+        handleGlobalSearch(e.target.value);
+      });
+
+      // Tab Bab di Halaman Materi
+      document.querySelectorAll(".ch-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          appState.activeChapter = Number(tab.dataset.ch);
+          selectedDiagramStep = 0;
+          saveState();
+          renderChapterView();
+        });
+      });
+
+      // Flashcard Controls
+      const fcScene = document.getElementById("flashcardScene");
+      fcScene.addEventListener("click", () => fcScene.classList.toggle("flipped"));
+      fcScene.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fcScene.classList.toggle("flipped");
+        }
+      });
+      document.getElementById("fcFilterChapter").addEventListener("change", filterFlashcards);
+      document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+        fcDeck = shuffleArray(fcDeck);
+        fcIndex = 0;
+        renderFlashcard();
+        showToast("Urutan kartu diacak 🔀");
+      });
+      document.getElementById("fcPrevBtn").addEventListener("click", () => {
+        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+        renderFlashcard();
+      });
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderFlashcard();
+      });
+      document.getElementById("fcKnownBtn").addEventListener("click", () => {
+        const card = fcDeck[fcIndex];
+        appState.fcStatus[card.id] = "known";
+        saveState();
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderFlashcard();
+        showToast("Ditandai Sudah Hafal ✓");
+      });
+      document.getElementById("fcRepeatBtn").addEventListener("click", () => {
+        const card = fcDeck[fcIndex];
+        appState.fcStatus[card.id] = "repeat";
+        saveState();
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderFlashcard();
+        showToast("Ditandai Perlu Diulang ↻");
+      });
+
+      // Kuis Controls
+      document.getElementById("startQuizBtn").addEventListener("click", startQuiz);
+      document.getElementById("retryQuizBtn").addEventListener("click", startQuiz);
+      document.getElementById("quitQuizBtn").addEventListener("click", () => {
+        document.getElementById("quizPlayCard").style.display = "none";
+        document.getElementById("quizSetupCard").style.display = "block";
+      });
+      document.getElementById("nextQuizBtn").addEventListener("click", () => {
+        if (quizIdx < activeQuiz.length - 1) {
+          quizIdx++;
+          renderQuizQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+
+      // Uraian & Simulasi Controls
+      document.querySelectorAll(".essay-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".essay-filter").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeEssayFilter = btn.dataset.ef;
+          renderEssayList();
+        });
+      });
+
+      document.getElementById("modeLatihanUraianBtn").addEventListener("click", () => {
+        clearInterval(simTimerInterval);
+        document.getElementById("essayFreeMode").style.display = "block";
+        document.getElementById("essaySimMode").style.display = "none";
+      });
+      document.getElementById("modeSimulasiUraianBtn").addEventListener("click", () => {
+        document.getElementById("essayFreeMode").style.display = "none";
+        document.getElementById("essaySimMode").style.display = "block";
+        document.getElementById("simSetupBox").style.display = "block";
+        document.getElementById("simActiveBox").style.display = "none";
+        document.getElementById("simReviewBox").style.display = "none";
+      });
+
+      document.getElementById("startSimBtn").addEventListener("click", startSimulasiUraian);
+      document.getElementById("simPrevBtn").addEventListener("click", () => jumpSimQuestion(simCurrentIdx - 1));
+      document.getElementById("simNextBtn").addEventListener("click", () => jumpSimQuestion(simCurrentIdx + 1));
+      document.getElementById("simFinishBtn").addEventListener("click", finishSimulasiUraian);
+
+      // Urutkan Controls
+      document.getElementById("sortShuffleBtn").addEventListener("click", () => initSortChallenge(activeSortIdx));
+      document.getElementById("sortCheckBtn").addEventListener("click", checkSortAnswer);
+
+      // Reset Progres Modal
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.add("open");
+      });
+      document.getElementById("cancelResetBtn").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.remove("open");
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = { ...defaultState };
+        applyTheme();
+        saveState();
+        renderChapterView();
+        renderFlashcard();
+        renderEssayList();
+        initSortChallenge(0);
+        document.getElementById("resetModal").classList.remove("open");
+        showToast("Seluruh progres berhasil di-reset!");
+      });
+
+      // Kembalikan view terakhir jika tersimpan
+      if (appState.activeView && appState.activeView !== "beranda") {
+        switchView(appState.activeView);
+      }
+    });
+  </script>
+</body>
+</html>
